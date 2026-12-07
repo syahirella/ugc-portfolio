@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Fallbacks — the real values come from the editor (Look & feel). */
+  --bg: 243 237 227;
+  --ink: 35 30 25;
+  --accent: 176 100 63;
+  --font-display: var(--font-instrument);
+  --font-body: var(--font-hanken);
+}
+
+[data-fonts="editorial"] {
+  --font-display: var(--font-instrument);
+  --font-body: var(--font-hanken);
+  --display-tracking: -0.01em;
+}
+[data-fonts="soft"] {
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-figtree);
+  --display-tracking: -0.03em;
+}
+
+html {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body { font-family: var(--font-body), system-ui, sans-serif; }
+
+::selection { background: rgb(var(--accent) / 0.22); }
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+section[id] { scroll-margin-top: 4.5rem; }
+
+@layer components {
+  .font-display { letter-spacing: var(--display-tracking); font-variation-settings: "SOFT" 100; }
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-medium uppercase tracking-eyebrow text-muted;
+  }
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-medium transition-all duration-300 ease-soft;
+  }
+  .btn-primary { @apply btn bg-ink text-bg hover:bg-accent; }
+  .btn-ghost { @apply btn border border-line text-ink hover:border-ink; }
+  .section-y { @apply py-20 sm:py-28 lg:py-32; }
+}
+
+/* Logo marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Hide scrollbars on horizontal carousels but keep them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
