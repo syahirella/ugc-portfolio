@@ -6,7 +6,6 @@
   "location": "Singapore",
   "ctaLabel": "Work with me",
   "secondaryCtaLabel": "Explore My Work",
-  "video": "/uploads/videos/video.mp4",
-  "poster": "/uploads/posters/poster.jpg",
+  "video": "/uploads/videos/video.mov",
   "videoDescription": "A short reel of sample UGC clips"
 }
