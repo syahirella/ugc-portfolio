@@ -6,24 +6,24 @@
   "items": [
     {
       "show": true,
-      "title": "Glass skin in 3 steps",
-      "brand": "Lumen Skin",
-      "videoType": "Tutorial",
+      "title": "Raya Gifting, with Love",
+      "brand": "SK Jewellery",
+      "videoType": "Lifestyle",
       "video": "/uploads/videos/items/0/video.mp4",
       "poster": "/uploads/posters/items/0/poster.jpg"
     },
     {
       "show": true,
-      "title": "First impressions",
-      "brand": "Oat & Honey",
-      "videoType": "Unboxing",
+      "title": "An Exclusive Songmont Find",
+      "brand": "Songmont",
+      "videoType": "Fashion",
       "video": "/uploads/videos/items/1/video.mp4",
       "poster": "/uploads/posters/items/1/poster.jpg"
     },
     {
       "show": true,
-      "title": "Morning matcha ritual",
-      "brand": "Maison Verde",
+      "title": "One Bag, Four Looks",
+      "brand": "GoodTotes",
       "videoType": "Product demo",
       "video": "/uploads/videos/items/2/video.mp4",
       "poster": "/uploads/posters/items/2/poster.jpg"
