@@ -70,6 +70,8 @@ Keystatic Cloud handles logging in to your editor. It connects to GitHub the sam
 
 ## Part 4: Connect Keystatic to your Vercel website
 
+> **Already done for this site:** the project name `syahirella/ugc-portfolio` is built into the website's settings, so you can skip steps 1–5 below and go straight to step 6. Only follow steps 1–5 if you ever create a different Keystatic Cloud project.
+
 1. Go back to **https://vercel.com** → open your **ugc-portfolio** project.
 2. Click **Settings** (top menu) → **Environment Variables** (left menu).
 3. Add one variable:

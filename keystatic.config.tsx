@@ -7,7 +7,7 @@ import { config, fields, singleton } from "@keystatic/core";
  */
 
 // Your Keystatic Cloud project, written as "team-name/project-name" (from keystatic.cloud).
-const KEYSTATIC_CLOUD_PROJECT = process.env.NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT || "";
+const KEYSTATIC_CLOUD_PROJECT = process.env.NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT || "syahirella/ugc-portfolio";
 
 const isDev = process.env.NODE_ENV === "development";
 
