@@ -22,33 +22,34 @@
     },
     {
       "show": true,
-      "title": "Morning matcha ritual",
-      "brand": "Maison Verde",
-      "videoType": "Product demo",
-      "video": "public/uploads/videos/sample-matcha-ritual.mp4",
+      "title": "One Bag, Four Looks",
+      "brand": "GoodTotes",
+      "videoType": "Styling",
+      "video": "public/uploads/videos/goodtotes-one-bag-four-looks.mp4",
       "poster": "/uploads/posters/items/2/poster.jpg"
     },
     {
       "show": true,
-      "title": "3 hooks, 1 serum",
-      "videoType": "Hook variations",
-      "video": "public/uploads/videos/sample-three-hooks.mp4",
+      "title": "Everyday Sound in Rose Pink",
+      "brand": "Sudio",
+      "videoType": "Lifestyle",
+      "video": "public/uploads/videos/sudio-n3-rose-pink.mp4",
       "poster": "/uploads/posters/items/3/poster.jpg"
     },
     {
       "show": true,
-      "title": "5-minute everyday makeup",
-      "brand": "Kin Studio",
-      "videoType": "Testimonial",
-      "video": "public/uploads/videos/sample-everyday-makeup.mp4",
+      "title": "The Tee That Comes in a Can",
+      "brand": "PrettyFit",
+      "videoType": "Styling",
+      "video": "public/uploads/videos/prettyfit-snacker-packer-tee.mp4",
       "poster": "/uploads/posters/items/4/poster.jpg"
     },
     {
       "show": true,
-      "title": "Slow Sunday",
-      "brand": "Solace",
-      "videoType": "Testimonial",
-      "video": "public/uploads/videos/sample-slow-sunday.mp4",
+      "title": "Frosted Mint at the Dior Pop-up",
+      "brand": "Dior",
+      "videoType": "Event",
+      "video": "public/uploads/videos/dior-pop-up-frosted-mint.mp4",
       "poster": "/uploads/posters/items/5/poster.jpg"
     }
   ]
