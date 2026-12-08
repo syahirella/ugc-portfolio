@@ -3,24 +3,24 @@
   "heading": "Results that speak",
   "items": [
     {
-      "value": "2.4M",
-      "label": "organic views",
-      "note": "[Replace with your real numbers]"
+      "value": "249K",
+      "label": "Instagram views",
+      "note": "in the last 90 days"
     },
     {
-      "value": "4.8%",
-      "label": "average CTR on paid ads",
-      "note": "[across client campaigns]"
+      "value": "135K",
+      "label": "accounts reached",
+      "note": "unique viewers, last 90 days"
     },
     {
-      "value": "120+",
-      "label": "videos delivered",
-      "note": "[since 2023]"
+      "value": "84%",
+      "label": "of views from non-followers",
+      "note": "my content reaches new audiences"
     },
     {
-      "value": "48h",
-      "label": "average turnaround",
-      "note": "[for single videos]"
+      "value": "78.5K",
+      "label": "views on one brand video",
+      "note": "Songmont, Nov 2026"
     }
   ]
 }
