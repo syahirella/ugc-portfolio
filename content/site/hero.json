@@ -6,6 +6,6 @@
   "location": "Singapore",
   "ctaLabel": "Work with me",
   "secondaryCtaLabel": "Explore My Work",
-  "video": "/uploads/videos/video.mp4",
+  "video": "public/uploads/videos/sample-hero-reel.mp4",
   "videoDescription": "Summer in Japan, through the lens of my personal style."
 }

@@ -26,8 +26,16 @@ const show = (what: string) =>
     defaultValue: true,
   });
 
+// Videos are uploaded on GitHub (no size problems) and then PICKED here from a list.
+// Uploading big videos through the editor itself is too slow, so it's deliberately not offered.
+const VIDEO_UPLOAD_HELP =
+  "First upload the video on GitHub (see EDITING-GUIDE.md, section 5), then pick it here. Vertical MP4, ideally under 10MB.";
 const video = (label: string, description: string) =>
-  fields.file({ label, description, directory: "public/uploads/videos", publicPath: "/uploads/videos/" });
+  fields.pathReference({
+    label,
+    description: `${description} ${VIDEO_UPLOAD_HELP}`,
+    pattern: "public/uploads/videos/**",
+  });
 
 const image = (label: string, description: string, folder = "photos") =>
   fields.image({ label, description, directory: `public/uploads/${folder}`, publicPath: `/uploads/${folder}/` });
@@ -125,7 +133,7 @@ export default config({
           label: "Second button text",
           description: "e.g. “See my work”. Leave empty to hide it. It scrolls to your portfolio.",
         }),
-        video: video("Hero video", "Upload a vertical (9:16) MP4 under 10MB, ideally 5–15 seconds. It plays silently on a loop."),
+        video: video("Hero video", "5–15 seconds is ideal. It plays silently on a loop."),
         poster: image(
           "Hero video cover image",
           "A still image shown while the video loads. Vertical JPG, about 1080 × 1920 px, under 300KB.",
@@ -191,10 +199,7 @@ export default config({
               description:
                 "e.g. Testimonial, Unboxing, Tutorial, Product demo, Hook variations, Voiceover. Videos with the exact same type are grouped under one filter button.",
             }),
-            video: video(
-              "Video file",
-              "Upload a vertical (9:16) MP4 under 10MB. Tip: compress it first (see EDITING-GUIDE.md)."
-            ),
+            video: video("Video file", "Click the box and choose your video from the list."),
             poster: image(
               "Cover image (thumbnail)",
               "A still from the video shown before it plays. Vertical JPG, 720 × 1280 px, under 200KB.",

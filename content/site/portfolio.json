@@ -9,7 +9,7 @@
       "title": "Raya Gifting, with Love",
       "brand": "SK Jewellery",
       "videoType": "Lifestyle",
-      "video": "/uploads/videos/items/0/video.mov",
+      "video": "public/uploads/videos/raya-gifting-sk-jewellery.mp4",
       "poster": "/uploads/posters/items/0/poster.jpg"
     },
     {
@@ -17,7 +17,7 @@
       "title": "First impressions",
       "brand": "Oat & Honey",
       "videoType": "Unboxing",
-      "video": "/uploads/videos/items/1/video.mp4",
+      "video": "public/uploads/videos/sample-first-impressions.mp4",
       "poster": "/uploads/posters/items/1/poster.jpg"
     },
     {
@@ -25,14 +25,14 @@
       "title": "Morning matcha ritual",
       "brand": "Maison Verde",
       "videoType": "Product demo",
-      "video": "/uploads/videos/items/2/video.mp4",
+      "video": "public/uploads/videos/sample-matcha-ritual.mp4",
       "poster": "/uploads/posters/items/2/poster.jpg"
     },
     {
       "show": true,
       "title": "3 hooks, 1 serum",
       "videoType": "Hook variations",
-      "video": "/uploads/videos/items/3/video.mp4",
+      "video": "public/uploads/videos/sample-three-hooks.mp4",
       "poster": "/uploads/posters/items/3/poster.jpg"
     },
     {
@@ -40,7 +40,7 @@
       "title": "5-minute everyday makeup",
       "brand": "Kin Studio",
       "videoType": "Testimonial",
-      "video": "/uploads/videos/items/4/video.mp4",
+      "video": "public/uploads/videos/sample-everyday-makeup.mp4",
       "poster": "/uploads/posters/items/4/poster.jpg"
     },
     {
@@ -48,7 +48,7 @@
       "title": "Slow Sunday",
       "brand": "Solace",
       "videoType": "Testimonial",
-      "video": "/uploads/videos/items/5/video.mp4",
+      "video": "public/uploads/videos/sample-slow-sunday.mp4",
       "poster": "/uploads/posters/items/5/poster.jpg"
     }
   ]

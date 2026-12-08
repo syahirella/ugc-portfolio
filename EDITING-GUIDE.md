@@ -48,14 +48,28 @@ Everything on your site (words, videos, photos, prices, colours) can be changed 
 
 ---
 
-## 5. Swapping a video (or photo)
+## 5. Adding or swapping a video
 
-1. Open the section, e.g. **1 · Top of page (hero)**. For a portfolio video, open **3 · Portfolio videos** and click the video in the **Videos** list.
-2. Under **Video file**, click **Choose file** and pick the new video from your computer or phone.
-3. **Also update the "Cover image (thumbnail)"** the same way, so the still image matches the new video.
-4. Click **Done** (for a list item), then **Save** (top right).
+Videos are too big to send through the editor's Save button, so they take **two steps**: upload on GitHub, then pick in the editor.
 
-> The old file is replaced automatically, so there's nothing to tidy up.
+**Step A: get the video ready**
+- Make it an **MP4**, ideally **under 10 MB** (it loads faster for brands on their phones). See section 12 for free tools.
+- **iPhone videos** are often `.MOV` in a format (HEVC) that **Chrome can't play**. Convert them to MP4 first. You can also set your iPhone to **Settings → Camera → Formats → Most Compatible**, so it records MP4-friendly video from now on.
+- Give the file a clear name **without spaces**, e.g. `songmont-exclusive-find.mp4`.
+
+**Step B: upload it on GitHub** (files up to 25 MB)
+1. Open **https://github.com/syahirella/ugc-portfolio/upload/main/public/uploads/videos**
+2. Drag your video into the box (or click **choose your files**).
+3. Wait for the upload bar to finish, then click the green **Commit changes** button.
+
+**Step C: pick it in the editor**
+1. In your editor, **reload the page** so it sees the new file.
+2. Open the section, e.g. **1 · Top of page (hero)**, or **3 · Portfolio videos** → click the video in the list.
+3. Click the **Video file** box. Clear what's there, then choose your video from the list (start typing its name to find it fast).
+4. Also update the **Cover image (thumbnail)** with **Choose file**. Cover images are small, so they upload straight from the editor.
+5. Click **Done** (for a list item), then **Save** (top right).
+
+**Swapping a photo** (your About photo, logos, covers): just click **Choose file** in that field, pick the image, then **Save**. Photos are small enough to upload straight from the editor.
 
 ---
 
@@ -68,7 +82,8 @@ Everything on your site (words, videos, photos, prices, colours) can be changed 
    - **Video title:** short, e.g. "Morning skincare routine"
    - **Brand:** who it was made for. **Leave it empty** to label the video "Spec work" (something you made on your own, not for a paying brand).
    - **Video type:** e.g. `Testimonial`, `Unboxing`, `Tutorial`, `Product demo`, `Hook variations`, `Voiceover`. The filter buttons are made from these, so spell types the same way each time.
-   - **Video file** and **Cover image**: click **Choose file** for each, as in section 5 above.
+   - **Video file**: upload it on GitHub first, then pick it from the list (section 5, steps B and C).
+   - **Cover image**: click **Choose file**.
 4. Click **Done**, then **Save** (top right).
 
 **Reorder videos:** drag the ⠿ handle next to each video in the list. The first ones show first on your site, so put your best work at the top.
@@ -142,7 +157,7 @@ Small files make your site load fast on phones, and that matters to brands.
 
 | What | Shape | Size in pixels | File type | Keep it under |
 |---|---|---|---|---|
-| Portfolio videos | Vertical 9:16 | 1080 × 1920 (720 × 1280 is fine) | **MP4** (H.264) | **10 MB** (aim for 3–6 MB) |
+| Portfolio videos | Vertical 9:16 | 720 × 1280 (looks great on phones) | **MP4** (H.264, not HEVC) | **10 MB** (GitHub's limit is 25 MB) |
 | Hero video | Vertical 9:16 | 1080 × 1920 | MP4 | **8 MB**, 5–15 seconds, no important sound (it plays muted) |
 | Video cover images | Vertical 9:16 | 720 × 1280 | JPG | 200 KB |
 | About photo | Portrait 4:5 | 1000 × 1250 | JPG | 500 KB |
@@ -162,6 +177,8 @@ Small files make your site load fast on phones, and that matters to brands.
 
 - **How long until changes show?** 1–2 minutes after you click Save.
 - **Can I edit from my phone?** Yes. Log in at `/admin` in your phone's browser. A laptop is more comfortable for uploading videos.
-- **Why do my uploaded files get renamed?** The editor names files after their spot on the page (e.g. `items/1/video.mp4`). That's normal, and your site always shows the newest upload.
+- **Why do my uploaded photos get renamed?** The editor names photos after their spot on the page (e.g. `items/1/poster.jpg`). That's normal, and your site always shows the newest upload.
+- **Can I delete old videos?** Yes. On GitHub, open `public/uploads/videos`, click the video, then the **⋯** menu → **Delete file** → **Commit changes**. Only delete videos no longer picked anywhere in the editor.
+- **I saw "[Network] Failed to fetch" or "error code: 504" when saving.** The save was too big. That happens if you upload large photos; keep photos under 500 KB, and save after each one.
 - **Can I break the website?** Very unlikely. Every save is stored in GitHub's history, so a developer can always roll back. On Vercel you can also go to **Deployments**, pick an older one, and choose **⋯ → Promote to Production**.
 - **Where are my files?** Videos and photos are in `public/uploads/` and all text is in `content/site/` (one file per section), both safely inside your GitHub project.

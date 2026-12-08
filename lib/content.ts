@@ -38,6 +38,10 @@ export const getSite = cache(async (): Promise<SiteContent> => {
  * gives every new upload a fresh address, so nobody sees a cached old version.
  */
 function withFingerprints<T>(value: T): T {
+  // Videos picked in the editor are stored as "public/uploads/…"; the website address is "/uploads/…".
+  if (typeof value === "string" && value.startsWith("public/uploads/")) {
+    value = value.slice("public".length) as T;
+  }
   if (typeof value === "string" && value.startsWith("/uploads/")) {
     try {
       const file = readFileSync(path.join(process.cwd(), "public", value));
