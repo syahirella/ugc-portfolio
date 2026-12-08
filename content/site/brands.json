@@ -1,30 +1,30 @@
 {
   "enabled": true,
-  "heading": "Brands I've created for",
+  "heading": "Brands I've worked with",
   "items": [
     {
-      "name": "Lumen Skin",
-      "logo": "/uploads/brands/lumen-skin.svg"
+      "name": "SK Jewellery",
+      "logo": "/uploads/brands/items/0/logo.webp"
     },
     {
       "name": "Oat & Honey",
-      "logo": "/uploads/brands/oat-and-honey.svg"
+      "logo": "/uploads/brands/items/1/logo.svg"
     },
     {
       "name": "Maison Verde",
-      "logo": "/uploads/brands/maison-verde.svg"
+      "logo": "/uploads/brands/items/2/logo.svg"
     },
     {
       "name": "Kin Studio",
-      "logo": "/uploads/brands/kin-studio.svg"
+      "logo": "/uploads/brands/items/3/logo.svg"
     },
     {
       "name": "Solace",
-      "logo": "/uploads/brands/solace.svg"
+      "logo": "/uploads/brands/items/4/logo.svg"
     },
     {
       "name": "Nori & Co",
-      "logo": "/uploads/brands/nori-and-co.svg"
+      "logo": "/uploads/brands/items/5/logo.svg"
     }
   ]
 }
