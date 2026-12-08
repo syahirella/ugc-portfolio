@@ -1,25 +1,25 @@
 {
   "enabled": true,
-  "heading": "Hi, I'm [Your Name]",
-  "bio": "I'm a Singapore-based content creator sharing my love for fashion, beauty, lifestyle and travel through creative storytelling and thoughtfully curated visuals.\n\nI believe great content goes beyond aesthetics. By blending personality, creativity and genuine recommendations, I bring brands into my world in a way that feels aspirational yet relatable, sparking curiosity and creating meaningful connections with my audience.",
+  "heading": "Hi, I'm Syahirella",
+  "bio": "I'm a Singapore-based content creator sharing my love for fashion, beauty, lifestyle and travel through creative storytelling and thoughtfully curated visuals.\n\nI believe great content goes beyond aesthetics. I bring brands into my world through content that feels aspirational yet relatable — like a recommendation from a friend, with a little extra flair.",
   "photo": "/uploads/photos/photo.jpg",
   "photoAlt": "Placeholder — replace with a portrait of you",
   "facts": [
     {
       "label": "Based in",
-      "value": "[City, Country]"
+      "value": "Singapore"
     },
     {
       "label": "Niches",
-      "value": "Skincare, beauty, lifestyle"
+      "value": "Fashion, Beauty, Lifestyle & Travel"
     },
     {
       "label": "Platforms",
-      "value": "TikTok, Reels, Shorts, paid social"
+      "value": "Instagram & Tiktok"
     },
     {
       "label": "Languages",
-      "value": "[English]"
+      "value": "English & Malay"
     }
   ]
 }
