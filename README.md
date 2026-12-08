@@ -8,4 +8,4 @@ A fast, mobile-first portfolio site for UGC creators. You can edit all of it you
 Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and Keystatic.
 Content: `content/site/*.json` · Media: `public/uploads/` · Editor schema: `keystatic.config.tsx` · Editor: `/admin` → `/keystatic`.
 
-The sample videos, logos and brand names (Lumen Skin, Oat & Honey, etc.) are fictional placeholders. Replace them with your own.
+The sample videos, logos and brand names (Lumen Skin, Oat & Honey, etc.) are fictional placeholders. Replace them with your own. 
