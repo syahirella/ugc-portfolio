@@ -14,10 +14,10 @@
     },
     {
       "show": true,
-      "title": "First impressions",
-      "brand": "Oat & Honey",
+      "title": "An Exclusive Songmont Find",
+      "brand": "Songmont",
       "videoType": "Unboxing",
-      "video": "public/uploads/videos/sample-first-impressions.mp4",
+      "video": "public/uploads/videos/songmont-exclusive-find.mp4",
       "poster": "/uploads/posters/items/1/poster.jpg"
     },
     {
