@@ -23,8 +23,16 @@
       "logo": "/uploads/brands/items/4/logo.png"
     },
     {
-      "name": "Nori & Co",
-      "logo": "/uploads/brands/items/5/logo.svg"
+      "name": "Fenty Beauty",
+      "logo": "/uploads/brands/items/5/logo.png"
+    },
+    {
+      "name": "Sudio",
+      "logo": "/uploads/brands/items/6/logo.webp"
+    },
+    {
+      "name": "Ulike",
+      "logo": "/uploads/brands/items/7/logo.png"
     }
   ]
 }
