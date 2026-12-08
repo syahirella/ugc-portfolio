@@ -49,6 +49,14 @@
     {
       "name": "The Carpetier",
       "logo": "/uploads/brands/items/11/logo.png"
+    },
+    {
+      "name": "PhotoNow",
+      "logo": "/uploads/brands/items/12/logo.webp"
+    },
+    {
+      "name": "Skintific",
+      "logo": "/uploads/brands/items/13/logo.webp"
     }
   ]
 }
