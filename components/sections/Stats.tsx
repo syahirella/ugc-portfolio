@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { tinaField } from "tinacms/dist/react";
 import type { SiteContent, StatItem } from "@/lib/types";
 import Reveal from "../ui/Reveal";
 
@@ -54,7 +53,7 @@ export default function Stats({ stats }: { stats: SiteContent["stats"] }) {
             Results
           </p>
           {stats?.heading && (
-            <h2 className="mb-14 max-w-2xl font-display text-[2.6rem] leading-[1.02] sm:text-6xl" data-tina-field={tinaField(stats, "heading")}>
+            <h2 className="mb-14 max-w-2xl font-display text-[2.6rem] leading-[1.02] sm:text-6xl">
               {stats.heading}
             </h2>
           )}
@@ -62,12 +61,12 @@ export default function Stats({ stats }: { stats: SiteContent["stats"] }) {
         <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {items.map((s, i) => (
             <Reveal as="li" key={i} delay={i * 0.08} className="border-t border-bg/20 pt-6">
-              <p className="font-display text-[3.4rem] leading-none text-bg sm:text-7xl" data-tina-field={tinaField(s as never, "value")}>
+              <p className="font-display text-[3.4rem] leading-none text-bg sm:text-7xl">
                 <CountUp value={s.value || ""} />
               </p>
-              <p className="mt-3 text-base text-bg/90" data-tina-field={tinaField(s as never, "label")}>{s.label}</p>
+              <p className="mt-3 text-base text-bg/90">{s.label}</p>
               {s.note && (
-                <p className="mt-1 text-sm text-bg/55" data-tina-field={tinaField(s as never, "note")}>{s.note}</p>
+                <p className="mt-1 text-sm text-bg/55">{s.note}</p>
               )}
             </Reveal>
           ))}

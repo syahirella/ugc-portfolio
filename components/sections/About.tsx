@@ -1,5 +1,4 @@
 "use client";
-import { tinaField } from "tinacms/dist/react";
 import type { SiteContent } from "@/lib/types";
 import Reveal from "../ui/Reveal";
 import SmartImage from "../ui/SmartImage";
@@ -16,7 +15,6 @@ export default function About({ about }: { about: SiteContent["about"] }) {
           <div className="relative mx-auto max-w-[420px]">
             <div
               className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[28px] bg-surface"
-              data-tina-field={tinaField(a, "photo")}
             >
               {a.photo && (
                 <SmartImage
@@ -41,12 +39,12 @@ export default function About({ about }: { about: SiteContent["about"] }) {
               <span className="h-px w-8 bg-line" aria-hidden />
               About
             </p>
-            <h2 id="about-heading" className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl" data-tina-field={tinaField(a, "heading")}>
+            <h2 id="about-heading" className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl">
               {a.heading}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="mt-7 max-w-xl space-y-5 text-[1.06rem] leading-relaxed text-ink/80" data-tina-field={tinaField(a, "bio")}>
+            <div className="mt-7 max-w-xl space-y-5 text-[1.06rem] leading-relaxed text-ink/80">
               {paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -56,7 +54,7 @@ export default function About({ about }: { about: SiteContent["about"] }) {
             <Reveal delay={0.18}>
               <dl className="mt-10 grid max-w-xl grid-cols-1 border-t border-line sm:grid-cols-2">
                 {facts.map((f, i) => (
-                  <div key={i} className="border-b border-line py-4 sm:odd:pr-6" data-tina-field={tinaField(f as never, "value")}>
+                  <div key={i} className="border-b border-line py-4 sm:odd:pr-6">
                     <dt className="eyebrow mb-1">{f?.label}</dt>
                     <dd className="text-[0.98rem]">{f?.value}</dd>
                   </div>

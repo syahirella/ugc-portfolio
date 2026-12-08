@@ -1,0 +1,50 @@
+{
+  "enabled": true,
+  "heading": "Ways to work together",
+  "intro": "Every package includes a short brief call, scripting and two rounds of revisions. Usage rights and whitelisting available on request.",
+  "showRates": true,
+  "hiddenRatesLabel": "Enquire for rates",
+  "packages": [
+    {
+      "name": "The Single",
+      "price": "from $[250]",
+      "priceNote": "per video",
+      "description": "One polished UGC video — perfect for testing a creator or a new product.",
+      "features": [
+        "1 video, 15–60 seconds",
+        "Script & hook written for you",
+        "2 rounds of revisions",
+        "Delivered in 5–7 days"
+      ],
+      "featured": false
+    },
+    {
+      "name": "The Campaign",
+      "price": "from $[650]",
+      "priceNote": "per bundle",
+      "description": "A ready-to-test set of ads with multiple hooks so you find a winner faster.",
+      "features": [
+        "3 videos",
+        "3 hook variations each",
+        "Raw footage included",
+        "Captions & voiceover",
+        "Delivered in 7–10 days"
+      ],
+      "featured": true
+    },
+    {
+      "name": "The Retainer",
+      "price": "from $[1,200]",
+      "priceNote": "per month",
+      "description": "Fresh content every month for brands that post and test constantly.",
+      "features": [
+        "6 videos per month",
+        "Photos & B-roll",
+        "Priority turnaround",
+        "Monthly content planning call"
+      ],
+      "featured": false
+    }
+  ],
+  "addOns": "Add-ons: extra hooks, photo sets, voiceovers, usage rights, whitelisting, rush delivery."
+}

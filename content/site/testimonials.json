@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "heading": "Kind words",
+  "items": [
+    {
+      "quote": "[Sample testimonial] Her videos felt completely native — our first ad with her beat our previous best CPA by 31%.",
+      "name": "[Client name]",
+      "role": "Head of Growth",
+      "company": "Lumen Skin"
+    },
+    {
+      "quote": "[Sample testimonial] Easy to brief, fast to deliver, and the hooks were genuinely scroll-stopping. We've rebooked three times.",
+      "name": "[Client name]",
+      "role": "Founder",
+      "company": "Oat & Honey"
+    },
+    {
+      "quote": "[Sample testimonial] The most organised creator we've worked with. Beautiful lighting, clear scripts, zero chasing.",
+      "name": "[Client name]",
+      "role": "Social Media Lead",
+      "company": "Maison Verde"
+    }
+  ]
+}

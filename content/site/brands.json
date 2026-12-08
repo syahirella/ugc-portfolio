@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "heading": "Brands I've created for",
+  "items": [
+    {
+      "name": "Lumen Skin",
+      "logo": "/uploads/brands/lumen-skin.svg"
+    },
+    {
+      "name": "Oat & Honey",
+      "logo": "/uploads/brands/oat-and-honey.svg"
+    },
+    {
+      "name": "Maison Verde",
+      "logo": "/uploads/brands/maison-verde.svg"
+    },
+    {
+      "name": "Kin Studio",
+      "logo": "/uploads/brands/kin-studio.svg"
+    },
+    {
+      "name": "Solace",
+      "logo": "/uploads/brands/solace.svg"
+    },
+    {
+      "name": "Nori & Co",
+      "logo": "/uploads/brands/nori-and-co.svg"
+    }
+  ]
+}

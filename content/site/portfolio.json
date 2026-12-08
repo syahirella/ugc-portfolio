@@ -1,0 +1,55 @@
+{
+  "enabled": true,
+  "heading": "Selected work",
+  "intro": "Tap any video to play. Sound is off by default — use the speaker icon to turn it on.",
+  "showFilters": true,
+  "items": [
+    {
+      "show": true,
+      "title": "Glass skin in 3 steps",
+      "brand": "Lumen Skin",
+      "videoType": "Tutorial",
+      "video": "/uploads/videos/items/0/video.mp4",
+      "poster": "/uploads/posters/items/0/poster.jpg"
+    },
+    {
+      "show": true,
+      "title": "First impressions",
+      "brand": "Oat & Honey",
+      "videoType": "Unboxing",
+      "video": "/uploads/videos/items/1/video.mp4",
+      "poster": "/uploads/posters/items/1/poster.jpg"
+    },
+    {
+      "show": true,
+      "title": "Morning matcha ritual",
+      "brand": "Maison Verde",
+      "videoType": "Product demo",
+      "video": "/uploads/videos/items/2/video.mp4",
+      "poster": "/uploads/posters/items/2/poster.jpg"
+    },
+    {
+      "show": true,
+      "title": "3 hooks, 1 serum",
+      "videoType": "Hook variations",
+      "video": "/uploads/videos/items/3/video.mp4",
+      "poster": "/uploads/posters/items/3/poster.jpg"
+    },
+    {
+      "show": true,
+      "title": "5-minute everyday makeup",
+      "brand": "Kin Studio",
+      "videoType": "Testimonial",
+      "video": "/uploads/videos/items/4/video.mp4",
+      "poster": "/uploads/posters/items/4/poster.jpg"
+    },
+    {
+      "show": true,
+      "title": "Slow Sunday",
+      "brand": "Solace",
+      "videoType": "Testimonial",
+      "video": "/uploads/videos/items/5/video.mp4",
+      "poster": "/uploads/posters/items/5/poster.jpg"
+    }
+  ]
+}

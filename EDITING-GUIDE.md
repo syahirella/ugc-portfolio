@@ -7,35 +7,40 @@ Everything on your site (words, videos, photos, prices, colours) can be changed 
 ## 1. Logging in
 
 1. Go to **`https://yourwebsite.com/admin`** (or your `…vercel.app/admin` address).
-2. Click **Log in** and sign in with your Tina account.
-3. Your website appears on the right, with the editing panel on the left.
+2. Click **Log in with Keystatic Cloud** and approve with your GitHub account.
+3. Your editor opens. The left sidebar lists every part of your website:
+   - **Page sections (top to bottom):** **1 · Top of page (hero)** … **9 · Footer**, in the same order as your website
+   - **Site settings:** **Look & feel** (colours and fonts) and **Google & link previews (SEO)**
 
 > **Tip:** bookmark `/admin` on your phone and laptop.
 
-## 2. The two ways to edit
+## 2. How editing works
 
-- **Click on the page:** move your mouse over your website on the right. Editable things get a dotted blue outline. Click one (your name, a price, a video) and the left panel jumps to that field.
-- **Use the left panel:** everything is grouped by section, numbered in the same order as your website:
-  - **Look & feel**: colours, fonts, film grain
-  - **Google & link previews (SEO)**
-  - **1 · Top of page (hero)** … **9 · Footer**
+1. Click a section in the sidebar, e.g. **1 · Top of page (hero)**.
+2. Change what you want. Every field has a small grey hint underneath explaining what to write and what size files to use.
+3. Click the blue **Save** button in the **top right**. Nothing goes live until you save.
 
-As you type, the preview updates instantly. **Nothing goes live until you click Save** (bottom of the left panel).
+**Lists** (portfolio videos, brands, stats, packages, testimonials) work like this:
+- Click an item to open it, make your changes, then click **Done**, and then **Save**.
+- **Add** creates a new item.
+- Drag the **⠿** handle on the left of an item to reorder.
+- The **🗑** bin icon on the right deletes an item.
 
-## 3. Saving and going live
+## 3. Seeing your changes live
 
-1. Click **Save**.
-2. Wait **1–2 minutes**, then refresh your public website. Your change is live.
+1. After clicking **Save**, wait **1–2 minutes**.
+2. Open your website in another tab and refresh. Your change is live.
 
-> Made a mistake before saving? Click **Reset** to undo everything since your last save.
+> Tip: keep your website open in a second tab while you edit, and refresh it after each save.
+> Made a mistake before saving? Just don't click Save: close the page or reload it, and your unsaved changes are thrown away. (Your editor may ask you whether to keep a draft; choose to discard it.)
 
 ---
 
 ## 4. Changing text
 
-1. Click the text on your website, or open its section on the left.
-2. Type your new text. Every field has a small grey hint underneath explaining what to write.
-3. Click **Save**.
+1. Open its section in the left sidebar.
+2. Type your new text.
+3. Click **Save** (top right).
 
 **Start by replacing every placeholder in [square brackets]**, such as `[Your Name]`, `[City, Country]`, `[@yourhandle]`, the sample stats and the sample testimonials.
 
@@ -45,50 +50,49 @@ As you type, the preview updates instantly. **Nothing goes live until you click 
 
 ## 5. Swapping a video (or photo)
 
-1. Click the video on your website, or find its **Video file** field on the left.
-2. Click the current file/thumbnail in the field. The **Media Manager** opens.
-3. Click **Upload**, choose the file from your computer or phone, then **click the uploaded file to select it**.
-4. **Also update the "Cover image (thumbnail)"** in the same way, so the still image matches the new video.
-5. Click **Save**.
+1. Open the section, e.g. **1 · Top of page (hero)**. For a portfolio video, open **3 · Portfolio videos** and click the video in the **Videos** list.
+2. Under **Video file**, click **Choose file** and pick the new video from your computer or phone.
+3. **Also update the "Cover image (thumbnail)"** the same way, so the still image matches the new video.
+4. Click **Done** (for a list item), then **Save** (top right).
 
-> Old files stay in your Media Manager. You can delete unused ones there to keep things tidy.
+> The old file is replaced automatically, so there's nothing to tidy up.
 
 ---
 
 ## 6. Adding a new portfolio video
 
-1. Left panel → **3 · Portfolio videos** → **Videos**.
-2. Click **+** (Add item) at the bottom of the list. A "New video" appears.
-3. Click on it and fill in:
-   - **Show on website:** on
+1. Sidebar → **3 · Portfolio videos** → scroll to **Videos**.
+2. Click **Add**. A new item opens.
+3. Fill in:
+   - **Show on website:** ticked
    - **Video title:** short, e.g. "Morning skincare routine"
    - **Brand:** who it was made for. **Leave it empty** to label the video "Spec work" (something you made on your own, not for a paying brand).
    - **Video type:** e.g. `Testimonial`, `Unboxing`, `Tutorial`, `Product demo`, `Hook variations`, `Voiceover`. The filter buttons are made from these, so spell types the same way each time.
-   - **Video file** and **Cover image**, as in section 5 above.
-4. Click **Save**.
+   - **Video file** and **Cover image**: click **Choose file** for each, as in section 5 above.
+4. Click **Done**, then **Save** (top right).
 
 **Reorder videos:** drag the ⠿ handle next to each video in the list. The first ones show first on your site, so put your best work at the top.
-**Hide a video without deleting it:** open it and switch off **Show on website**.
+**Hide a video without deleting it:** open it and untick **Show on website**. Hidden videos show "(hidden)" in the list.
 **Delete a video:** click the 🗑 icon next to it in the list.
 
-> The same **+ / drag / delete** controls work for brand logos, stats, packages, package features, testimonials and quick facts.
+> The same **Add / drag / delete** controls work for brand logos, stats, packages, package features, testimonials and quick facts.
 
 ---
 
 ## 7. Changing prices and packages
 
-1. Left panel → **6 · Services & packages (prices)**.
-2. Open a package and edit **Price** exactly as you want it shown (e.g. `from $350`, `£250`), plus **Small text after price** (e.g. `per video`).
-3. Edit **What's included**: one item per line; use **+** to add and drag to reorder.
+1. Sidebar → **6 · Services & packages (prices)**.
+2. Click a package to open it and edit **Price** exactly as you want it shown (e.g. `from $350`, `£250`), plus **Small text after price** (e.g. `per video`).
+3. Edit **What's included**: one item each; use **Add** to add more and drag to reorder.
 4. **Highlight this package** adds a dark card and a "Most popular" badge. Use it on one package only.
-5. **Hide all prices:** switch off **Show my prices**. Every package then shows the text from **Text shown when prices are hidden** (e.g. "Enquire for rates").
-6. Click **Save**.
+5. **Hide all prices:** untick **Show my prices**. Every package then shows the text from **Text shown when prices are hidden** (e.g. "Enquire for rates").
+6. Click **Done**, then **Save** (top right).
 
 ---
 
 ## 8. Hiding or showing whole sections
 
-Each section (Brand logos, Portfolio, Stats, About, Services, Testimonials, Contact) has a **Show the … section** switch at the top. Switch it off and **Save** to hide that section. Nothing is deleted; switch it back on any time.
+Each section (Brand logos, Portfolio, Stats, About, Services, Testimonials, Contact) has a **Show the … section** tick box at the top. Untick it and **Save** to hide that section. Nothing is deleted; tick it again any time.
 
 *Haven't worked with brands yet?* Turn off **Brand logos** and **Testimonials**, and leave the **Brand** field empty on your videos so they're labelled "Spec work".
 
@@ -96,13 +100,13 @@ Each section (Brand logos, Portfolio, Stats, About, Services, Testimonials, Cont
 
 ## 9. Changing colours and fonts
 
-Left panel → **Look & feel (colours and fonts)**:
+Sidebar → **Look & feel (colours and fonts)** (under *Site settings*). Colours are typed as codes like `#B0643F`. You can pick any colour on **htmlcolorcodes.com** and copy its code.
 
 - **Accent colour:** buttons and highlights. Default `#B0643F` (soft clay).
 - **Background colour:** keep it light. Default `#F3EDE3` (cream).
 - **Text colour:** keep it dark. Default `#231E19` (espresso).
 - **Font pairing:** *Editorial* (Instrument Serif + Hanken Grotesk) or *Soft modern* (Fraunces + Figtree).
-- **Subtle film grain:** on/off.
+- **Subtle film grain:** tick or untick.
 
 > Make sure text stays easy to read: dark text on a light background. If in doubt, put the default codes above back in.
 
@@ -119,7 +123,7 @@ Some palettes that suit this design:
 
 ## 10. Google and link previews
 
-Left panel → **Google & link previews (SEO)**:
+Sidebar → **Google & link previews (SEO)**:
 - **Page title** and **Page description** are what Google shows.
 - **Link preview image** is the picture shown when your link is shared on Instagram, WhatsApp, iMessage or email. **1200 × 630 px.**
 - **Your website address**: keep it as your real address (e.g. `https://yourname.com`).
@@ -128,7 +132,7 @@ Left panel → **Google & link previews (SEO)**:
 
 ## 11. Contact form
 
-Left panel → **8 · Contact & socials**. To get form messages straight to your inbox, add a **Formspree form ID** (see SETUP.md, Part 6). Until then, the form opens the visitor's email app with their message already written, so you never miss an enquiry.
+Sidebar → **8 · Contact & socials**. To get form messages straight to your inbox, add a **Formspree form ID** (see SETUP.md, Part 6). Until then, the form opens the visitor's email app with their message already written, so you never miss an enquiry.
 
 ---
 
@@ -158,5 +162,6 @@ Small files make your site load fast on phones, and that matters to brands.
 
 - **How long until changes show?** 1–2 minutes after you click Save.
 - **Can I edit from my phone?** Yes. Log in at `/admin` in your phone's browser. A laptop is more comfortable for uploading videos.
+- **Why do my uploaded files get renamed?** The editor names files after their spot on the page (e.g. `items/1/video.mp4`). That's normal, and your site always shows the newest upload.
 - **Can I break the website?** Very unlikely. Every save is stored in GitHub's history, so a developer can always roll back. On Vercel you can also go to **Deployments**, pick an older one, and choose **⋯ → Promote to Production**.
-- **Where are my files?** Videos and photos are in `public/uploads/` and all text is in `content/site/home.json`, both safely inside your GitHub project.
+- **Where are my files?** Videos and photos are in `public/uploads/` and all text is in `content/site/` (one file per section), both safely inside your GitHub project.

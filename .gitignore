@@ -8,8 +8,5 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
-# Tina builds the editor into public/admin automatically
-public/admin
-tina/__generated__
 *.zip
 preview-*.png

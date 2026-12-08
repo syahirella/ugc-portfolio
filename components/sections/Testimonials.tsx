@@ -1,5 +1,4 @@
 "use client";
-import { tinaField } from "tinacms/dist/react";
 import type { SiteContent, TestimonialItem } from "@/lib/types";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
@@ -15,7 +14,6 @@ export default function Testimonials({ testimonials }: { testimonials: SiteConte
           index="05"
           label="Testimonials"
           heading={testimonials?.heading}
-          headingField={testimonials ? tinaField(testimonials, "heading") : undefined}
         />
       </div>
       {/* Swipeable on phones, a grid on larger screens */}
@@ -24,7 +22,7 @@ export default function Testimonials({ testimonials }: { testimonials: SiteConte
           <Reveal as="li" key={i} delay={i * 0.08} className="w-[84%] shrink-0 snap-center md:w-auto">
             <figure className="flex h-full flex-col rounded-[26px] bg-bg p-7 sm:p-8">
               <span aria-hidden className="font-display text-6xl leading-[0.6] text-accent">&ldquo;</span>
-              <blockquote className="mt-4 flex-1 font-display text-[1.45rem] leading-snug sm:text-2xl" data-tina-field={tinaField(t as never, "quote")}>
+              <blockquote className="mt-4 flex-1 font-display text-[1.45rem] leading-snug sm:text-2xl">
                 {t.quote}
               </blockquote>
               <figcaption className="mt-8 flex items-center gap-3 border-t border-line pt-5">
@@ -32,7 +30,7 @@ export default function Testimonials({ testimonials }: { testimonials: SiteConte
                   {(t.name || "?").replace(/[^A-Za-z]/g, "").charAt(0) || "·"}
                 </span>
                 <span className="text-sm leading-tight">
-                  <span className="block font-medium" data-tina-field={tinaField(t as never, "name")}>{t.name}</span>
+                  <span className="block font-medium">{t.name}</span>
                   <span className="text-muted">{[t.role, t.company].filter(Boolean).join(", ")}</span>
                 </span>
               </figcaption>

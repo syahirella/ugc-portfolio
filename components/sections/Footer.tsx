@@ -1,5 +1,4 @@
 "use client";
-import { tinaField } from "tinacms/dist/react";
 import type { SiteContent } from "@/lib/types";
 
 export default function Footer({ site }: { site: SiteContent }) {
@@ -19,7 +18,7 @@ export default function Footer({ site }: { site: SiteContent }) {
         </p>
         <div className="mt-10 flex flex-col gap-6 text-sm text-muted sm:flex-row sm:items-end sm:justify-between">
           <div>
-            {site.footer?.tagline && <p data-tina-field={tinaField(site.footer, "tagline")}>{site.footer.tagline}</p>}
+            {site.footer?.tagline && <p>{site.footer.tagline}</p>}
             <p className="mt-1">
               © {new Date().getFullYear()} {name}. All rights reserved.
             </p>

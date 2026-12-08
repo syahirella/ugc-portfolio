@@ -6,16 +6,12 @@ export default function SectionHeading({
   label,
   heading,
   intro,
-  headingField,
-  introField,
 }: {
   id?: string;
   index: string;
   label: string;
   heading?: string | null;
   intro?: string | null;
-  headingField?: string;
-  introField?: string;
 }) {
   return (
     <Reveal className="mb-10 grid gap-5 sm:mb-14 md:grid-cols-12 md:items-end">
@@ -26,13 +22,13 @@ export default function SectionHeading({
           {label}
         </p>
         {heading && (
-          <h2 id={id} data-tina-field={headingField} className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
+          <h2 id={id} className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
             {heading}
           </h2>
         )}
       </div>
       {intro && (
-        <p data-tina-field={introField} className="max-w-md text-base leading-relaxed text-muted md:col-span-5 md:justify-self-end">
+        <p className="max-w-md text-base leading-relaxed text-muted md:col-span-5 md:justify-self-end">
           {intro}
         </p>
       )}

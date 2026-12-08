@@ -1,5 +1,4 @@
 "use client";
-import { tinaField } from "tinacms/dist/react";
 import type { BrandItem, SiteContent } from "@/lib/types";
 
 function Logo({ item, hidden }: { item: BrandItem; hidden?: boolean }) {
@@ -7,7 +6,6 @@ function Logo({ item, hidden }: { item: BrandItem; hidden?: boolean }) {
     <li
       className="flex h-16 shrink-0 items-center px-8 opacity-70 transition-opacity duration-300 hover:opacity-100 sm:px-12"
       aria-hidden={hidden || undefined}
-      data-tina-field={hidden ? undefined : tinaField(item as never, "name")}
     >
       {item.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -29,7 +27,7 @@ export default function Brands({ brands }: { brands: SiteContent["brands"] }) {
   return (
     <section aria-label={brands?.heading || "Brands"} className="mt-20 border-y border-line py-8 sm:mt-28">
       {brands?.heading && (
-        <p className="eyebrow container-site mb-5 text-center" data-tina-field={tinaField(brands, "heading")}>
+        <p className="eyebrow container-site mb-5 text-center">
           {brands.heading}
         </p>
       )}

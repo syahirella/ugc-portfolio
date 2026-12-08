@@ -1,7 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { tinaField } from "tinacms/dist/react";
 import type { PortfolioItem, SiteContent } from "@/lib/types";
 import SectionHeading from "../ui/SectionHeading";
 import VideoCard from "./VideoCard";
@@ -27,8 +26,6 @@ export default function Portfolio({ portfolio }: { portfolio: SiteContent["portf
           label="Portfolio"
           heading={portfolio?.heading}
           intro={portfolio?.intro}
-          headingField={portfolio ? tinaField(portfolio, "heading") : undefined}
-          introField={portfolio ? tinaField(portfolio, "intro") : undefined}
         />
 
       {portfolio?.showFilters !== false && types.length > 1 && (

@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { tinaField } from "tinacms/dist/react";
 import type { SiteContent } from "@/lib/types";
 import SmartImage from "../ui/SmartImage";
 import { ArrowIcon, PauseIcon, PlayIcon } from "../ui/Icons";
@@ -46,12 +45,11 @@ export default function Hero({ hero }: { hero: SiteContent["hero"] }) {
       <div className="grid grid-cols-12 gap-x-4 gap-y-7 lg:grid-rows-[auto_auto] lg:gap-x-10 lg:gap-y-0">
         {/* Name — first on every screen size */}
         <div className="col-span-12 self-end lg:col-span-7 lg:row-start-1">
-          <motion.p {...rise(0)} className="eyebrow mb-5 sm:mb-7" data-tina-field={tinaField(h, "eyebrow")}>
+          <motion.p {...rise(0)} className="eyebrow mb-5 sm:mb-7">
             {h.eyebrow}
           </motion.p>
           <motion.h1
             {...rise(0.08)}
-            data-tina-field={tinaField(h, "name")}
             className="font-display text-[clamp(3.6rem,15vw,9.5rem)] leading-[0.88]"
           >
             {first}
@@ -68,19 +66,18 @@ export default function Hero({ hero }: { hero: SiteContent["hero"] }) {
         <div className="order-3 col-span-12 lg:order-none lg:col-span-7 lg:row-start-2 lg:pb-6">
           <motion.p
             {...rise(0.18)}
-            data-tina-field={tinaField(h, "headline")}
             className="max-w-xl text-lg lg:mt-8 leading-relaxed text-ink/80 sm:text-xl"
           >
             {h.headline}
           </motion.p>
 
           <motion.div {...rise(0.26)} className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#contact" className="btn-primary group" data-tina-field={tinaField(h, "ctaLabel")}>
+            <a href="#contact" className="btn-primary group">
               {h.ctaLabel || "Work with me"}
               <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             {h.secondaryCtaLabel && (
-              <a href="#work" className="btn-ghost" data-tina-field={tinaField(h, "secondaryCtaLabel")}>
+              <a href="#work" className="btn-ghost">
                 {h.secondaryCtaLabel}
               </a>
             )}
@@ -90,13 +87,13 @@ export default function Hero({ hero }: { hero: SiteContent["hero"] }) {
             {h.handle && (
               <div className="flex gap-2">
                 <dt className="sr-only">Handle</dt>
-                <dd data-tina-field={tinaField(h, "handle")}>{h.handle}</dd>
+                <dd>{h.handle}</dd>
               </div>
             )}
             {h.location && (
               <div className="flex gap-2">
                 <dt className="sr-only">Based in</dt>
-                <dd data-tina-field={tinaField(h, "location")}>Based in {h.location}</dd>
+                <dd>Based in {h.location}</dd>
               </div>
             )}
           </motion.dl>
@@ -111,7 +108,6 @@ export default function Hero({ hero }: { hero: SiteContent["hero"] }) {
         >
           <div
             className="relative aspect-[9/16] overflow-hidden rounded-[28px] bg-surface shadow-[0_30px_80px_-30px_rgb(var(--ink)/0.45)]"
-            data-tina-field={tinaField(h, "video")}
           >
             {h.video && (
               <video

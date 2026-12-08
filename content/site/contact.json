@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "heading": "Let's make something good",
+  "intro": "Tell me about your brand and what you need — I usually reply within 48 hours.",
+  "email": "hello@example.com",
+  "instagram": "https://instagram.com/[yourhandle]",
+  "tiktok": "https://tiktok.com/@[yourhandle]",
+  "otherLinks": [],
+  "showForm": true,
+  "formspreeId": "",
+  "formSuccessMessage": "Thank you — your message is on its way. I'll reply within 48 hours."
+}

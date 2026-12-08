@@ -1,0 +1,26 @@
+{
+  "enabled": true,
+  "heading": "Results that speak",
+  "items": [
+    {
+      "value": "2.4M",
+      "label": "organic views",
+      "note": "[Replace with your real numbers]"
+    },
+    {
+      "value": "4.8%",
+      "label": "average CTR on paid ads",
+      "note": "[across client campaigns]"
+    },
+    {
+      "value": "120+",
+      "label": "videos delivered",
+      "note": "[since 2023]"
+    },
+    {
+      "value": "48h",
+      "label": "average turnaround",
+      "note": "[for single videos]"
+    }
+  ]
+}

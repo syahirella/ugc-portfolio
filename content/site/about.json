@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "heading": "Hi, I'm [Your Name]",
+  "bio": "[Replace this with your 2–3 line bio.] I'm a UGC creator based in [City, Country], making honest, beautifully lit short-form video for skincare, beauty and lifestyle brands.\n\nI think like a marketer and film like a friend: every video starts with the hook, is built around one clear benefit, and ends with a reason to tap. You get native-feeling content that's ready for TikTok, Reels and paid ads.",
+  "photo": "/uploads/photos/about-placeholder.jpg",
+  "photoAlt": "Placeholder — replace with a portrait of you",
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "[City, Country]"
+    },
+    {
+      "label": "Niches",
+      "value": "Skincare, beauty, lifestyle"
+    },
+    {
+      "label": "Platforms",
+      "value": "TikTok, Reels, Shorts, paid social"
+    },
+    {
+      "label": "Languages",
+      "value": "[English]"
+    }
+  ]
+}

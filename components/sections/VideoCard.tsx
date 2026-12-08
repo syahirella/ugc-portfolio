@@ -1,6 +1,5 @@
 "use client";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { tinaField } from "tinacms/dist/react";
 import type { PortfolioItem } from "@/lib/types";
 import SmartImage from "../ui/SmartImage";
 import { PauseIcon, PlayIcon, SoundOffIcon, SoundOnIcon } from "../ui/Icons";
@@ -83,7 +82,6 @@ export default function VideoCard({ item, priority = false }: { item: PortfolioI
             setStarted(true);
           }}
           onPause={() => setPlaying(false)}
-          data-tina-field={tinaField(item as never, "video")}
         />
       )}
       {item.poster && (
@@ -123,7 +121,6 @@ export default function VideoCard({ item, priority = false }: { item: PortfolioI
       {item.videoType && (
         <span
           className="pointer-events-none absolute left-3 top-3 z-20 max-w-[calc(100%-4.25rem)] truncate rounded-full bg-bg/85 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-ink backdrop-blur"
-          data-tina-field={tinaField(item as never, "videoType")}
         >
           {item.videoType}
         </span>
@@ -142,10 +139,10 @@ export default function VideoCard({ item, priority = false }: { item: PortfolioI
 
       {/* Labels */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 text-white sm:p-5">
-        <p className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-white/80" data-tina-field={tinaField(item as never, "brand")}>
+        <p className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-white/80">
           {brand}
         </p>
-        <h3 className="mt-1 font-display text-xl leading-tight sm:text-2xl" data-tina-field={tinaField(item as never, "title")}>
+        <h3 className="mt-1 font-display text-xl leading-tight sm:text-2xl">
           {item.title}
         </h3>
       </div>

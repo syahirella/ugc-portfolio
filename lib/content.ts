@@ -1,32 +1,54 @@
 import "server-only";
 import { cache } from "react";
-import { promises as fs } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import path from "node:path";
+import { createReader } from "@keystatic/core/reader";
+import keystaticConfig from "@/keystatic.config";
 import type { SiteContent } from "./types";
 
-export type SiteResult = {
-  data: { site: SiteContent };
-  query: string;
-  variables: { relativePath: string };
-};
-
-const relativePath = "home.json";
+/**
+ * Reads all website content from the files in content/site/.
+ * Those files are what you edit at /admin. Every Save commits them to GitHub
+ * and Vercel rebuilds the site automatically.
+ */
+export const getSite = cache(async (): Promise<SiteContent> => {
+  const reader = createReader(process.cwd(), keystaticConfig);
+  const s = reader.singletons;
+  const [theme, seo, hero, brands, portfolio, stats, about, services, testimonials, contact, footer] = await Promise.all([
+    s.theme.read(),
+    s.seo.read(),
+    s.hero.read(),
+    s.brands.read(),
+    s.portfolio.read(),
+    s.stats.read(),
+    s.about.read(),
+    s.services.read(),
+    s.testimonials.read(),
+    s.contact.read(),
+    s.footer.read(),
+  ]);
+  const site = { theme, seo, hero, brands, portfolio, stats, about, services, testimonials, contact, footer };
+  return withFingerprints(site) as SiteContent;
+});
 
 /**
- * Loads the website content through TinaCMS (so live editing works).
- * If Tina is unreachable for any reason, it reads the same content file straight
- * from the project, so your site never breaks.
+ * Keystatic names uploads after their slot (e.g. items/1/video.mp4), so a replaced
+ * video keeps the same address. Adding a short fingerprint of the file (?v=ab12cd34)
+ * gives every new upload a fresh address, so nobody sees a cached old version.
  */
-export const getSite = cache(async (): Promise<SiteResult> => {
-  try {
-    const { default: client } = await import("@/tina/__generated__/client");
-    const res = await client.queries.site({ relativePath });
-    return res as unknown as SiteResult;
-  } catch (error) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("[content] Tina unavailable, reading content file directly:", (error as Error).message);
+function withFingerprints<T>(value: T): T {
+  if (typeof value === "string" && value.startsWith("/uploads/")) {
+    try {
+      const file = readFileSync(path.join(process.cwd(), "public", value));
+      return `${value}?v=${createHash("sha1").update(file).digest("hex").slice(0, 8)}` as T;
+    } catch {
+      return value;
     }
-    const file = await fs.readFile(path.join(process.cwd(), "content/site", relativePath), "utf8");
-    return { data: { site: JSON.parse(file) as SiteContent }, query: "", variables: { relativePath } };
   }
-});
+  if (Array.isArray(value)) return value.map(withFingerprints) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withFingerprints(v)])) as T;
+  }
+  return value;
+}

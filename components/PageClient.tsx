@@ -1,8 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
-import { useTina } from "tinacms/dist/react";
-import type { SiteResult } from "@/lib/content";
+import type { SiteContent } from "@/lib/types";
 import { fontPairing, themeVars } from "@/lib/theme";
 import Grain from "./ui/Grain";
 import Header from "./sections/Header";
@@ -16,10 +15,7 @@ import Testimonials from "./sections/Testimonials";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 
-export default function PageClient(props: SiteResult) {
-  // useTina makes the page update live while you type in /admin.
-  const { data } = useTina(props);
-  const site = data.site;
+export default function PageClient({ site }: { site: SiteContent }) {
   const vars = themeVars(site.theme);
   const fonts = fontPairing(site.theme);
 

@@ -1,5 +1,4 @@
 "use client";
-import { tinaField } from "tinacms/dist/react";
 import type { PackageItem, SiteContent } from "@/lib/types";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
@@ -18,8 +17,6 @@ export default function Services({ services }: { services: SiteContent["services
           label="Services"
           heading={s.heading}
           intro={s.intro}
-          headingField={services ? tinaField(services, "heading") : undefined}
-          introField={services ? tinaField(services, "intro") : undefined}
         />
 
         <ul className="grid gap-5 md:grid-cols-3 lg:gap-7">
@@ -37,27 +34,27 @@ export default function Services({ services }: { services: SiteContent["services
                       Most popular
                     </span>
                   )}
-                  <h3 className="font-display text-3xl" data-tina-field={tinaField(p as never, "name")}>{p.name}</h3>
+                  <h3 className="font-display text-3xl">{p.name}</h3>
                   <p className="mt-6 flex items-baseline gap-2">
                     {s.showRates !== false ? (
                       <>
-                        <span className="font-display text-5xl leading-none md:text-4xl lg:text-5xl" data-tina-field={tinaField(p as never, "price")}>{p.price}</span>
+                        <span className="font-display text-5xl leading-none md:text-4xl lg:text-5xl">{p.price}</span>
                         {p.priceNote && (
                           <span className={`text-sm ${featured ? "text-bg/65" : "text-muted"}`}>{p.priceNote}</span>
                         )}
                       </>
                     ) : (
-                      <span className="font-display text-3xl italic leading-none" data-tina-field={tinaField(services!, "hiddenRatesLabel")}>
+                      <span className="font-display text-3xl italic leading-none">
                         {s.hiddenRatesLabel || "Enquire for rates"}
                       </span>
                     )}
                   </p>
                   {p.description && (
-                    <p className={`mt-5 leading-relaxed ${featured ? "text-bg/75" : "text-muted"}`} data-tina-field={tinaField(p as never, "description")}>
+                    <p className={`mt-5 leading-relaxed ${featured ? "text-bg/75" : "text-muted"}`}>
                       {p.description}
                     </p>
                   )}
-                  <ul className={`mt-6 space-y-3 border-t pt-6 text-[0.95rem] ${featured ? "border-bg/20" : "border-line"}`} data-tina-field={tinaField(p as never, "features")}>
+                  <ul className={`mt-6 space-y-3 border-t pt-6 text-[0.95rem] ${featured ? "border-bg/20" : "border-line"}`}>
                     {(p.features || []).filter(Boolean).map((f, j) => (
                       <li key={j} className="flex gap-3">
                         <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
@@ -85,7 +82,7 @@ export default function Services({ services }: { services: SiteContent["services
         </ul>
         {s.addOns && (
           <Reveal>
-            <p className="mt-10 text-center text-sm text-muted" data-tina-field={tinaField(services!, "addOns")}>{s.addOns}</p>
+            <p className="mt-10 text-center text-sm text-muted">{s.addOns}</p>
           </Reveal>
         )}
       </div>

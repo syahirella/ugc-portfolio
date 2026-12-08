@@ -5,9 +5,9 @@ import { getSite } from "@/lib/content";
 import { fontPairing, themeVars } from "@/lib/theme";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { data } = await getSite();
-  const seo = data.site.seo;
-  const name = data.site.hero?.name || "UGC Creator";
+  const site = await getSite();
+  const seo = site.seo;
+  const name = site.hero?.name || "UGC Creator";
   const title = seo?.title || `${name} — UGC Creator`;
   const description = seo?.description || "";
   let base: URL | undefined;
@@ -30,13 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export async function generateViewport(): Promise<Viewport> {
-  const { data } = await getSite();
-  return { themeColor: data.site.theme?.backgroundColor || "#F3EDE3", width: "device-width", initialScale: 1 };
+  const site = await getSite();
+  return { themeColor: site.theme?.backgroundColor || "#F3EDE3", width: "device-width", initialScale: 1 };
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { data } = await getSite();
-  const theme = data.site.theme;
+  const site = await getSite();
+  const theme = site.theme;
   return (
     <html lang="en" className={fontVariables} data-fonts={fontPairing(theme)} style={themeVars(theme) as React.CSSProperties}>
       <body className="bg-bg text-ink">{children}</body>

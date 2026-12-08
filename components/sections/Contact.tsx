@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { tinaField } from "tinacms/dist/react";
 import type { SiteContent } from "@/lib/types";
 import Reveal from "../ui/Reveal";
 import { ArrowUpRightIcon, InstagramIcon, LinkIcon, MailIcon, TikTokIcon } from "../ui/Icons";
@@ -58,11 +57,11 @@ export default function Contact({ contact }: { contact: SiteContent["contact"] }
               <span className="h-px w-8 bg-line" aria-hidden />
               Contact
             </p>
-            <h2 id="contact-heading" className="font-display text-[2.9rem] leading-[0.98] sm:text-7xl" data-tina-field={tinaField(c, "heading")}>
+            <h2 id="contact-heading" className="font-display text-[2.9rem] leading-[0.98] sm:text-7xl">
               {c.heading}
             </h2>
             {c.intro && (
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted" data-tina-field={tinaField(c, "intro")}>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
                 {c.intro}
               </p>
             )}
@@ -73,7 +72,6 @@ export default function Contact({ contact }: { contact: SiteContent["contact"] }
               <a
                 href={`mailto:${c.email}`}
                 className="group mt-10 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-accent px-7 text-base font-medium text-white transition-all duration-300 ease-soft hover:bg-ink"
-                data-tina-field={tinaField(c, "email")}
               >
                 <MailIcon className="h-5 w-5" />
                 {c.email}
@@ -88,7 +86,6 @@ export default function Contact({ contact }: { contact: SiteContent["contact"] }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line px-4 text-sm transition-colors hover:border-ink"
-                      data-tina-field={f ? tinaField(c, f as "instagram") : undefined}
                     >
                       <Icon className="h-4 w-4" />
                       {label}
@@ -107,7 +104,7 @@ export default function Contact({ contact }: { contact: SiteContent["contact"] }
             {status === "sent" ? (
               <div role="status" className="flex h-full min-h-[320px] flex-col justify-center rounded-[26px] bg-surface p-8">
                 <p className="font-display text-4xl leading-tight">Thank you.</p>
-                <p className="mt-3 text-muted" data-tina-field={tinaField(c, "formSuccessMessage")}>{c.formSuccessMessage}</p>
+                <p className="mt-3 text-muted">{c.formSuccessMessage}</p>
               </div>
             ) : (
               <form onSubmit={onSubmit} className="grid gap-4 rounded-[26px] bg-surface p-6 sm:grid-cols-2 sm:p-8" noValidate={false}>

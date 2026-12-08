@@ -4,15 +4,18 @@
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // Allows images from Tina Cloud's asset server, if you ever switch media stores.
-    remotePatterns: [{ protocol: "https", hostname: "assets.tina.io" }],
+    // Uploaded images carry a ?v= fingerprint so replaced files never show a cached old copy.
+    localPatterns: [{ pathname: "/uploads/**" }],
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
-  async rewrites() {
-    // Makes /admin open the TinaCMS editor.
-    return [{ source: "/admin", destination: "/admin/index.html" }];
+  async redirects() {
+    // Your editor lives at /keystatic. /admin is an easy-to-remember shortcut.
+    return [
+      { source: "/admin", destination: "/keystatic", permanent: false },
+      { source: "/admin/:path*", destination: "/keystatic", permanent: false },
+    ];
   },
   async headers() {
     return [

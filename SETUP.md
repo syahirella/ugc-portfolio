@@ -3,16 +3,16 @@
 This guide gets your portfolio online, with your own editor at `yourwebsite.com/admin`.
 Set aside about **45 minutes**. Do the steps in order. You only do this once.
 
-You will create four free accounts:
+You will create these free accounts:
 
 | Service | What it does for you | Cost |
 |---|---|---|
 | **GitHub** | Safely stores your website's files (think: Google Drive for websites) | Free |
 | **Vercel** | Puts your website on the internet | Free (Hobby plan) |
-| **Tina Cloud** | Gives you the `/admin` editor and your login | Free plan |
+| **Keystatic Cloud** | Gives you the `/admin` editor and your login | Free plan for small teams |
 | **Formspree** *(optional)* | Delivers contact form messages to your email | Free plan |
 
-> **How it all works:** when you click **Save** in your editor, Tina saves your change to GitHub.
+> **How it all works:** when you click **Save** in your editor, Keystatic saves your change to GitHub.
 > Vercel notices the change and updates your live website automatically, usually within 1–2 minutes.
 
 > **Note on Vercel's free plan:** it's meant for personal, non-commercial sites. A personal portfolio usually fits; if Vercel ever asks you to upgrade, their Pro plan is the paid option.
@@ -47,44 +47,42 @@ GitHub stores your website's files. The easiest way to upload them is the free *
 6. Under **Domains** you'll see an address like `ugc-portfolio-abc123.vercel.app`. Click it: **your website is live!** 🎉
 7. Write that address down. You'll need it in Part 3.
 
-> At this point the website works, but the `/admin` editor doesn't yet. That's what Parts 3 and 4 fix.
+> At this point the website works, but the `/admin` editor can't log in yet. That's what Parts 3 and 4 fix.
 
 ---
 
-## Part 3: Create your Tina Cloud account (your editor login)
+## Part 3: Create your Keystatic Cloud account (your editor login)
 
-1. Go to **https://app.tina.io** and click **Sign up**. Use **Continue with GitHub** (easiest).
-2. Click **Create Project** (or **+ New Project**).
-3. Choose **Import your site** / **Custom site**. When it asks for GitHub access, allow access to your `ugc-portfolio` repository.
-4. Pick the **ugc-portfolio** repository from the list.
-5. **Site URL:** paste your Vercel address from Part 2 (for example `https://ugc-portfolio-abc123.vercel.app`). Also add `http://localhost:3000` if it lets you add more than one (it's for testing on your own computer and does no harm).
-6. **Branch:** `main`.
-7. Finish creating the project. You'll land on the project's **Overview** page.
-8. Find and copy your **Client ID**, a long code like `a1b2c3d4-…`. Paste it into a notes app for a moment.
-9. Click the **Tokens** tab. There's usually a token already made; if not, click **New Token** and create a **Content (Read-only)** token for the `main` branch. Copy the token value into your notes too.
-10. Wait until the project status says it has finished **indexing** (a green tick). This can take a minute or two.
+Keystatic Cloud handles logging in to your editor. It connects to GitHub the same way Vercel did in Part 2: a normal GitHub page where you click **Install**, with no pop-ups.
+
+1. Go to **https://keystatic.cloud** and sign in with **GitHub**.
+2. If it asks you to create a **team**, give it a short name, e.g. `syahirella`.
+3. Create a new **project** and give it a short name, e.g. `ugc-portfolio`.
+4. When it asks you to connect a GitHub repository, click the button to connect or install. A GitHub page opens:
+   - Choose **Only select repositories**, pick **ugc-portfolio**, and click **Install**.
+5. Back on Keystatic Cloud, select **ugc-portfolio** as the project's repository if it asks.
+6. If it asks for your site's address, paste your Vercel address from Part 2.
+7. Find your **project name**. It's written as `team-name/project-name`, e.g. `syahirella/ugc-portfolio`. You'll usually see it on the project page or in its setup instructions. Copy it into your notes.
+
+> The project name is **not** a password, so it's safe to share.
 
 ---
 
-## Part 4: Connect Tina to your Vercel website
+## Part 4: Connect Keystatic to your Vercel website
 
 1. Go back to **https://vercel.com** → open your **ugc-portfolio** project.
 2. Click **Settings** (top menu) → **Environment Variables** (left menu).
-3. Add the first one:
-   - **Key:** `NEXT_PUBLIC_TINA_CLIENT_ID`
-   - **Value:** paste your **Client ID**
+3. Add one variable:
+   - **Key:** `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT`
+   - **Value:** your project name from Part 3, e.g. `syahirella/ugc-portfolio`
    - Leave all environments ticked. Click **Save**.
-4. Add the second one:
-   - **Key:** `TINA_TOKEN`
-   - **Value:** paste your **Token**
-   - Click **Save**.
-5. Now rebuild the site so it picks up these keys: click **Deployments** (top menu) → on the top row click the **⋯** button → **Redeploy** → **Redeploy**.
-6. Wait 2–3 minutes for it to finish.
-7. ✅ Check: open `https://YOUR-VERCEL-ADDRESS/admin`. You should see a **Log in** button. Log in with your Tina account, and your website opens inside the editor. 🎉
+4. Rebuild the site so it picks this up: click **Deployments** (top menu) → on the top row click the **⋯** button → **Redeploy** → **Redeploy**.
+5. Wait 2–3 minutes for it to finish.
+6. ✅ Check: open `https://YOUR-VERCEL-ADDRESS/admin`. You should see **Log in with Keystatic Cloud**. Click it and approve, and your editor opens. 🎉
 
 **Now read `EDITING-GUIDE.md`** to learn how to change everything.
 
-> **Inviting someone else to edit** (for example a manager): in **app.tina.io** → your project → **Collaborators** → **Invite**.
+> **Inviting someone else to edit** (for example a manager): in **keystatic.cloud** → your team → invite them by email. They'll also need access to the GitHub repository.
 
 ---
 
@@ -107,9 +105,8 @@ You need to own a domain first. You can buy one from **Namecheap**, **Porkbun**,
 4. In a new tab, log in to where you bought the domain. Find **DNS settings** (sometimes called "Manage DNS" or "Advanced DNS").
 5. Delete any existing `A` record for `@` and any `CNAME` for `www` that point elsewhere (e.g. "parking page"). Then add the two records from step 3 exactly as shown.
 6. Wait. It usually takes 5–30 minutes, occasionally up to 24 hours. The warning in Vercel turns into a green tick when it works. Vercel adds the padlock (https) for you automatically.
-7. **Two small updates once your domain works:**
-   - In **app.tina.io** → your project → **Configuration** → **Site URLs**: add `https://yourname.com`.
-   - In your editor at `/admin` → **Google & link previews (SEO)** → **Your website address**: change it to `https://yourname.com` and click **Save**. This makes link previews (Instagram, WhatsApp, email) show your picture.
+7. **One small update once your domain works:** in your editor at `/admin` → **Google & link previews (SEO)** → **Your website address**: change it to `https://yourname.com` and click **Save**. This makes link previews (Instagram, WhatsApp, email) show your picture.
+   - If Keystatic Cloud asked for your site's address in Part 3, add your new domain there too.
 
 ---
 
@@ -120,7 +117,7 @@ Without this step, the form still works: it opens the visitor's own email app wi
 1. Go to **https://formspree.io** and sign up (free) with the email you want messages sent to.
 2. Click **+ New Form**, name it "Website enquiries", and create it.
 3. You'll see a link like `https://formspree.io/f/xyzabcde`. Copy only the last part (`xyzabcde`).
-4. In your editor at `/admin` → **8 · Contact & socials** → paste it into **Formspree form ID** → **Save**.
+4. In your editor at `/admin` → **8 · Contact & socials** → paste it into **Formspree form ID** → **Save** (top right).
 5. Wait 1–2 minutes, then send yourself a test message from your live site. The first time, Formspree emails you asking to confirm. Click the link in that email.
 
 ---
@@ -129,10 +126,10 @@ Without this step, the form still works: it opens the visitor's own email app wi
 
 | Problem | Fix |
 |---|---|
-| `/admin` shows an error about "Client ID" or keeps loading | Re-check Part 4: the key names must be typed **exactly** (`NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`), then **Redeploy**. |
-| I saved in the editor but the site didn't change | Wait 2 minutes and refresh. In Vercel → **Deployments** you can watch the update build. If a deployment shows **Error**, click it and read the last red lines; usually it's a key typo (Part 4). |
-| "Not authorised" when logging in to `/admin` | Make sure the **Site URL** in Tina Cloud matches the address you're on (Part 3, step 5 and Part 5, step 7). |
-| Tina says the branch isn't indexed | In app.tina.io → your project → **Configuration**, click **Refresh Webhooks** / re-index, and confirm the branch is `main`. |
+| `/admin` shows "Log in" but nothing about Keystatic Cloud, or offers to edit local files | The variable from Part 4 is missing or misspelled. It must be exactly `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT`, with the value `team-name/project-name`. Then **Redeploy**. |
+| After logging in, it says it can't find or access the repository | In keystatic.cloud, check the project is connected to **ugc-portfolio**. On GitHub, go to **Settings → Applications → Installed GitHub Apps → Keystatic → Configure** and make sure **ugc-portfolio** is selected. |
+| I saved in the editor but the site didn't change | Wait 2 minutes and refresh. In Vercel → **Deployments** you can watch the update build. If a deployment shows **Error**, click it, copy the last red lines and send them to whoever helps you. |
+| A pop-up or login is blocked | Allow pop-ups for your own site and for keystatic.cloud. A work-managed browser can block logins, so use a personal browser if one misbehaves. |
 
 ---
 
@@ -140,8 +137,8 @@ Without this step, the form still works: it opens the visitor's own email app wi
 
 ```bash
 npm install
-npm run dev      # site at http://localhost:3000, editor at http://localhost:3000/admin (local mode, no login)
-npm run build    # production build; uses Tina Cloud if the env vars are set, otherwise local content
+npm run dev      # site at http://localhost:3000, editor at http://localhost:3000/keystatic (edits local files, no login)
+npm run build    # production build
 ```
 
-All content lives in `content/site/home.json`; uploads live in `public/uploads/`. The editing schema is in `tina/config.ts`.
+Content lives in `content/site/*.json` (one file per section); uploads live in `public/uploads/`. The editor schema is in `keystatic.config.tsx`. With `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT` set, production builds use Keystatic Cloud storage; otherwise the editor uses local files.
