@@ -3,7 +3,7 @@
 // Same switch as the click chime: if the visitor turned sounds off, stay quiet.
 const KEY = "syahirella-petal-sound";
 // Bright, airy notes (pentatonic, two octaves up) so any two sound pretty together.
-const NOTES = [1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32, 2637.02, 3135.96, 3520];
+const NOTES = [880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32, 2637.02, 3135.96];
 
 let ctx: AudioContext | null = null;
 let lastAt = 0;
@@ -27,6 +27,12 @@ export function sparkle(pos: number) {
 
     const out = ac.createGain();
     out.gain.value = 1;
+    // Round off the sparkle so it whispers rather than pings.
+    const soft = ac.createBiquadFilter();
+    soft.type = "lowpass";
+    soft.frequency.value = 2600;
+    soft.Q.value = 0.3;
+    soft.connect(out);
     const pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
     if (pan) pan.pan.value = (pos - 0.5) * 0.8;
     (pan ? out.connect(pan) : out).connect(ac.destination);
@@ -37,12 +43,12 @@ export function sparkle(pos: number) {
     const count = Math.random() < 0.5 ? 2 : 3;
     for (let k = 0; k < count; k++) {
       const at = now + k * (0.035 + Math.random() * 0.03);
-      const vol = 0.022 / (k + 1);
+      const vol = 0.009 / (k + 1);
       const g = ac.createGain();
       g.gain.setValueAtTime(0.0001, at);
-      g.gain.exponentialRampToValueAtTime(vol, at + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.45);
-      g.connect(out);
+      g.gain.exponentialRampToValueAtTime(vol, at + 0.02); // gentle start
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
+      g.connect(soft);
       const o = ac.createOscillator();
       o.type = "sine";
       o.frequency.value = glints[k];
