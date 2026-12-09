@@ -6,45 +6,46 @@
   "hiddenRatesLabel": "Enquire for rates",
   "packages": [
     {
-      "name": "The Single",
-      "price": "from $[250]",
+      "name": "The Social Edit",
+      "price": "Enquire for rates",
       "priceNote": "per video",
-      "description": "One polished UGC video — perfect for testing a creator or a new product.",
+      "description": "Simple, engaging content that introduces your brand to my audience in an authentic and relatable way.",
       "features": [
-        "1 video, 15–60 seconds",
-        "Script & hook written for you",
-        "2 rounds of revisions",
+        "1 Instagram Reel or TikTok video ",
+        "Filming, editing & captions",
+        "1–3 Instagram Stories",
         "Delivered in 5–7 days"
-      ],
-      "featured": false
-    },
-    {
-      "name": "The Campaign",
-      "price": "from $[650]",
-      "priceNote": "per bundle",
-      "description": "A ready-to-test set of ads with multiple hooks so you find a winner faster.",
-      "features": [
-        "3 videos",
-        "3 hook variations each",
-        "Raw footage included",
-        "Captions & voiceover",
-        "Delivered in 7–10 days"
       ],
       "featured": true
     },
     {
-      "name": "The Retainer",
-      "price": "from $[1,200]",
-      "priceNote": "per month",
-      "description": "Fresh content every month for brands that post and test constantly.",
+      "name": "The Brand Edit",
+      "price": "Enquire for rates",
+      "priceNote": "per video",
+      "description": "Bringing your brand's vision to life through creative concepts, personal style and thoughtfully curated visuals.",
       "features": [
-        "6 videos per month",
-        "Photos & B-roll",
-        "Priority turnaround",
-        "Monthly content planning call"
+        "1–2 concept-driven IG Reels or TikTok videos",
+        "Fashion & product styling",
+        "Visual storytelling",
+        "Filming, editing & creative direction",
+        "Cross-platform posting available"
+      ],
+      "featured": false
+    },
+    {
+      "name": "The Experience Edit",
+      "price": "Enquire for rates",
+      "priceNote": "per campaign",
+      "description": "Capturing memorable experiences through my creative lens, inspiring my audience to discover something new.",
+      "features": [
+        "Dining, beauty & wellness experiences",
+        "2 Instagram Reel or TikTok video",
+        "3–5 Instagram Stories",
+        "Product launches & pop-ups",
+        "Travel & hospitality features"
       ],
       "featured": false
     }
   ],
-  "addOns": "Add-ons: extra hooks, photo sets, voiceovers, usage rights, whitelisting, rush delivery."
+  "addOns": "The above are suggested deliverables. All collaborations can be customised based on your campaign objectives, content requirements and budget. Rates, usage rights and additional deliverables are available upon enquiry."
 }
