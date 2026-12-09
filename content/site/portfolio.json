@@ -3,6 +3,13 @@
   "heading": "The Creative Edit",
   "intro": "A collection of creative stories, authentic moments and meaningful brand collaborations, all with a personal touch.",
   "showFilters": true,
+  "ribbonWords": [
+    "strawberry matcha",
+    "Lifestyle",
+    "Styling",
+    "Event",
+    "made with love"
+  ],
   "items": [
     {
       "show": true,

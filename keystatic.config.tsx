@@ -184,6 +184,12 @@ export default config({
           description: "Shows buttons like “All · Testimonial · Unboxing” built from your video types.",
           defaultValue: true,
         }),
+        ribbonWords: fields.array(fields.text({ label: "Word or phrase", validation: { isRequired: true } }), {
+          label: "Ribbon words",
+          description:
+            "The words on the two crossing pink and green ribbons under your videos. Add, change, delete or drag to reorder. Keep each one short (1–3 words).",
+          itemLabel: (props) => props.value || "New word",
+        }),
         items: fields.array(
           fields.object({
             show: fields.checkbox({

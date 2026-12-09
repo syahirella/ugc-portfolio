@@ -43,6 +43,7 @@ export default function PageClientV3({ site }: { site: SiteContent }) {
   }, []);
 
   const stats = (site.stats?.items || []).filter(Boolean) as StatItem[];
+  const ribbon = (site.portfolio?.ribbonWords || []).map((w) => w?.trim()).filter(Boolean) as string[];
   const niches = Array.from(new Set((site.portfolio?.items || []).map((w) => w?.videoType?.trim()).filter(Boolean))) as string[];
 
   return (
@@ -60,7 +61,7 @@ export default function PageClientV3({ site }: { site: SiteContent }) {
           <HeroV3 hero={site.hero} stat={stats[0]} />
           {site.brands?.enabled !== false && <Brands brands={site.brands} />}
           {site.portfolio?.enabled !== false && <FilmStrip portfolio={site.portfolio} />}
-          <Ribbon words={["strawberry matcha", ...niches, "made with love"]} />
+          <Ribbon words={ribbon.length ? ribbon : ["strawberry matcha", ...niches, "made with love"]} />
           {site.stats?.enabled !== false && <Bubbles stats={site.stats} />}
           {site.about?.enabled !== false && (
             <>

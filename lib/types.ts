@@ -31,6 +31,7 @@ export type SiteContent = {
     heading?: Maybe<string>;
     intro?: Maybe<string>;
     showFilters?: Maybe<boolean>;
+    ribbonWords?: Maybe<Maybe<string>[]>;
     items?: Maybe<Maybe<PortfolioItem>[]>;
   }>;
   stats?: Maybe<{ enabled?: Maybe<boolean>; heading?: Maybe<string>; items?: Maybe<Maybe<StatItem>[]> }>;
