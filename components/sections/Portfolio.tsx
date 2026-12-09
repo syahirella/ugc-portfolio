@@ -39,7 +39,7 @@ export default function Portfolio({ portfolio }: { portfolio: SiteContent["portf
                 aria-pressed={on}
                 onClick={() => setActive(t)}
                 className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-all duration-300 ease-soft ${
-                  on ? "border-ink bg-ink text-bg" : "border-line text-ink/75 hover:border-ink hover:text-ink"
+                  on ? "border-accent bg-accent text-white" : "border-line text-ink/75 hover:border-ink hover:text-ink"
                 }`}
               >
                 {t}

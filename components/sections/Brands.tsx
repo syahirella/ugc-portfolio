@@ -25,7 +25,7 @@ export default function Brands({ brands }: { brands: SiteContent["brands"] }) {
   const sequence = Array.from({ length: loops }, () => items).flat();
 
   return (
-    <section aria-label={brands?.heading || "Brands"} className="mt-20 border-y border-line py-8 sm:mt-28">
+    <section aria-label={brands?.heading || "Brands"} className="mt-20 bg-soft/70 py-8 sm:mt-28">
       {brands?.heading && (
         <p className="eyebrow container-site mb-5 text-center">
           {brands.heading}

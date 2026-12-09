@@ -11,12 +11,12 @@ export default function Footer({ site }: { site: SiteContent }) {
   ].filter(Boolean) as { href: string; label: string }[];
 
   return (
-    <footer className="border-t border-line">
+    <footer className="bg-deep text-bg">
       <div className="container-site pb-10 pt-16">
-        <p className="font-display text-[clamp(3rem,13vw,10rem)] leading-[0.9] tracking-tight" aria-hidden>
+        <p className="font-display text-[clamp(3rem,13vw,10rem)] leading-[0.9] tracking-tight text-soft" aria-hidden>
           {name}
         </p>
-        <div className="mt-10 flex flex-col gap-6 text-sm text-muted sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-10 flex flex-col gap-6 text-sm text-bg/65 sm:flex-row sm:items-end sm:justify-between">
           <div>
             {site.footer?.tagline && <p>{site.footer.tagline}</p>}
             <p className="mt-1">
@@ -26,13 +26,13 @@ export default function Footer({ site }: { site: SiteContent }) {
           <ul className="flex flex-wrap gap-6">
             {links.map((l) => (
               <li key={l.label}>
-                <a href={l.href} className="transition-colors hover:text-ink" {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <a href={l.href} className="transition-colors hover:text-bg" {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {l.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href="#main" className="transition-colors hover:text-ink">Back to top ↑</a>
+              <a href="#main" className="transition-colors hover:text-bg">Back to top ↑</a>
             </li>
           </ul>
         </div>

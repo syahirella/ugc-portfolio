@@ -4,6 +4,8 @@ export const DEFAULT_THEME = {
   accentColor: "#B0643F",
   backgroundColor: "#F3EDE3",
   textColor: "#231E19",
+  softColor: "#F0D5CB",
+  deepColor: "#4A2B2A",
   fontPairing: "editorial",
 };
 
@@ -21,6 +23,8 @@ export function themeVars(theme: SiteContent["theme"]): Record<string, string> {
     "--accent": hexToRgbChannels(theme?.accentColor, DEFAULT_THEME.accentColor),
     "--bg": hexToRgbChannels(theme?.backgroundColor, DEFAULT_THEME.backgroundColor),
     "--ink": hexToRgbChannels(theme?.textColor, DEFAULT_THEME.textColor),
+    "--soft": hexToRgbChannels(theme?.softColor, DEFAULT_THEME.softColor),
+    "--deep": hexToRgbChannels(theme?.deepColor, DEFAULT_THEME.deepColor),
   };
 }
 

@@ -13,6 +13,7 @@ export default function About({ about }: { about: SiteContent["about"] }) {
       <div className="grid gap-12 md:grid-cols-12 md:gap-10 lg:gap-16">
         <Reveal className="md:col-span-5">
           <div className="relative mx-auto max-w-[420px]">
+            <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[28px] bg-soft sm:translate-x-6 sm:translate-y-6" />
             <div
               className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[28px] bg-surface"
             >

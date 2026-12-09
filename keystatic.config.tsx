@@ -78,6 +78,8 @@ export default config({
         accentColor: hex("Accent colour", "Used for buttons, links and small highlights. Default: #B0643F (soft clay)."),
         backgroundColor: hex("Background colour", "The main page colour. Keep it light so text stays readable. Default: #F3EDE3 (cream)."),
         textColor: hex("Text colour", "Main text colour. Keep it dark for readability. Default: #231E19 (espresso)."),
+        softColor: hex("Soft colour", "A light pastel used for coloured bands, cards and the shapes behind your photos. Default: #F0D5CB (blush)."),
+        deepColor: hex("Deep colour", "A rich dark colour for the results band, the highlighted package and the footer. Default: #4A2B2A (cocoa)."),
         fontPairing: fields.select({
           label: "Font pairing",
           description: "Pick the style of your headings and body text.",

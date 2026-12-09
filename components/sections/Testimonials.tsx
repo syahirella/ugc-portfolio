@@ -7,7 +7,7 @@ export default function Testimonials({ testimonials }: { testimonials: SiteConte
   const items = (testimonials?.items || []).filter(Boolean) as TestimonialItem[];
   if (!items.length) return null;
   return (
-    <section aria-labelledby="testimonials-heading" className="section-y bg-surface">
+    <section aria-labelledby="testimonials-heading" className="section-y bg-soft/70">
       <div className="container-site">
         <SectionHeading
           id="testimonials-heading"

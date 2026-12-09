@@ -117,9 +117,11 @@ Each section (Brand logos, Portfolio, Stats, About, Services, Testimonials, Cont
 
 Sidebar → **Look & feel (colours and fonts)** (under *Site settings*). Colours are typed as codes like `#B0643F`. You can pick any colour on **htmlcolorcodes.com** and copy its code.
 
-- **Accent colour:** buttons and highlights. Default `#B0643F` (soft clay).
+- **Accent colour:** buttons, filter buttons and highlights. Default `#B4574A` (rose clay).
 - **Background colour:** keep it light. Default `#F3EDE3` (cream).
 - **Text colour:** keep it dark. Default `#231E19` (espresso).
+- **Soft colour:** a light pastel for the brand-logo band, package cards, testimonials, the form and the shapes behind your photos. Default `#F0D5CB` (blush).
+- **Deep colour:** a rich dark colour for the results band and the footer. Default `#4A2B2A` (cocoa).
 - **Font pairing:** *Editorial* (Instrument Serif + Hanken Grotesk) or *Soft modern* (Fraunces + Figtree).
 - **Subtle film grain:** tick or untick.
 
@@ -127,12 +129,13 @@ Sidebar → **Look & feel (colours and fonts)** (under *Site settings*). Colours
 
 Some palettes that suit this design:
 
-| Mood | Background | Text | Accent |
-|---|---|---|---|
-| Cream & clay (default) | `#F3EDE3` | `#231E19` | `#B0643F` |
-| Sage | `#EEF0E8` | `#1F241D` | `#5E7350` |
-| Blush | `#F7ECE8` | `#2A1E1E` | `#B4566A` |
-| Stone & navy | `#F2F1EE` | `#16202E` | `#2F4C7A` |
+| Mood | Background | Text | Accent | Soft | Deep |
+|---|---|---|---|---|---|
+| Blush & cocoa (default) | `#F3EDE3` | `#231E19` | `#B4574A` | `#F0D5CB` | `#4A2B2A` |
+| Sage garden | `#EEF0E8` | `#1F241D` | `#5E7350` | `#D6E0CC` | `#2E3B2A` |
+| Rose & berry | `#F7ECE8` | `#2A1E1E` | `#B4566A` | `#F2CFD6` | `#4B1F2B` |
+| Butter & olive | `#F6F1E4` | `#24211A` | `#8A7A2E` | `#F1E3B5` | `#3A3520` |
+| Stone & navy | `#F2F1EE` | `#16202E` | `#2F4C7A` | `#D5DEEA` | `#16243A` |
 
 ---
 

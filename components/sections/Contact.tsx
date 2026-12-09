@@ -71,7 +71,7 @@ export default function Contact({ contact }: { contact: SiteContent["contact"] }
             {c.email && (
               <a
                 href={`mailto:${c.email}`}
-                className="group mt-10 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-accent px-7 text-base font-medium text-white transition-all duration-300 ease-soft hover:bg-ink"
+                className="group mt-10 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-accent px-7 text-base font-medium text-white transition-all duration-300 ease-soft hover:bg-deep"
               >
                 <MailIcon className="h-5 w-5" />
                 {c.email}
@@ -102,12 +102,12 @@ export default function Contact({ contact }: { contact: SiteContent["contact"] }
         {c.showForm !== false && (
           <Reveal delay={0.15} className="lg:col-span-6">
             {status === "sent" ? (
-              <div role="status" className="flex h-full min-h-[320px] flex-col justify-center rounded-[26px] bg-surface p-8">
+              <div role="status" className="flex h-full min-h-[320px] flex-col justify-center rounded-[26px] bg-soft/60 p-8">
                 <p className="font-display text-4xl leading-tight">Thank you.</p>
                 <p className="mt-3 text-muted">{c.formSuccessMessage}</p>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="grid gap-4 rounded-[26px] bg-surface p-6 sm:grid-cols-2 sm:p-8" noValidate={false}>
+              <form onSubmit={onSubmit} className="grid gap-4 rounded-[26px] bg-soft/60 p-6 sm:grid-cols-2 sm:p-8" noValidate={false}>
                 <p className="eyebrow sm:col-span-2">Send an enquiry</p>
                 <label className="grid gap-2 text-sm">
                   Your name

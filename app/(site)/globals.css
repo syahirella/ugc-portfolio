@@ -7,6 +7,8 @@
   --bg: 243 237 227;
   --ink: 35 30 25;
   --accent: 176 100 63;
+  --soft: 240 213 203;
+  --deep: 74 43 42;
   --font-display: var(--font-instrument);
   --font-body: var(--font-hanken);
 }
@@ -55,7 +57,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   .btn {
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-medium transition-all duration-300 ease-soft;
   }
-  .btn-primary { @apply btn bg-ink text-bg hover:bg-accent; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-deep; }
   .btn-ghost { @apply btn border border-line text-ink hover:border-ink; }
   .section-y { @apply py-20 sm:py-28 lg:py-32; }
 }

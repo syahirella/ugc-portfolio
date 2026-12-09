@@ -42,7 +42,9 @@ export default function Hero({ hero }: { hero: SiteContent["hero"] }) {
 
   return (
     <section aria-label="Introduction" className="container-site relative pt-24 sm:pt-32 lg:pt-36">
-      <div className="grid grid-cols-12 gap-x-4 gap-y-7 lg:grid-rows-[auto_auto] lg:gap-x-10 lg:gap-y-0">
+      <div aria-hidden className="pointer-events-none absolute -right-40 -top-24 -z-0 h-[520px] w-[520px] rounded-full bg-soft opacity-90 blur-3xl sm:h-[680px] sm:w-[680px]" />
+      <div aria-hidden className="pointer-events-none absolute -left-48 top-[55%] -z-0 h-[380px] w-[380px] rounded-full bg-accent/20 blur-3xl" />
+      <div className="relative grid grid-cols-12 gap-x-4 gap-y-7 lg:grid-rows-[auto_auto] lg:gap-x-10 lg:gap-y-0">
         {/* Name — first on every screen size */}
         <div className="col-span-12 self-end lg:col-span-7 lg:row-start-1">
           <motion.p {...rise(0)} className="eyebrow mb-5 sm:mb-7">
@@ -106,6 +108,8 @@ export default function Hero({ hero }: { hero: SiteContent["hero"] }) {
           transition={{ duration: 1.1, delay: 0.15, ease }}
           className="order-2 col-span-12 mx-auto w-[min(60vw,300px)] sm:w-[320px] lg:order-none lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mr-0 lg:w-full lg:max-w-[340px] lg:self-center"
         >
+          <div aria-hidden className="absolute -inset-x-5 bottom-6 top-14 -z-10 rounded-b-[40px] rounded-t-full bg-soft sm:-inset-x-8" />
+          <div aria-hidden className="absolute -left-4 top-6 z-10 rotate-[-8deg] rounded-full bg-accent px-3 py-1.5 text-[0.66rem] font-medium uppercase tracking-[0.14em] text-white shadow-lg">✦ UGC creator</div>
           <div
             className="relative aspect-[9/16] overflow-hidden rounded-[28px] bg-surface shadow-[0_30px_80px_-30px_rgb(var(--ink)/0.45)]"
           >

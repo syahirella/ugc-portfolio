@@ -9,7 +9,7 @@ export default function Services({ services }: { services: SiteContent["services
   const packages = (s.packages || []).filter(Boolean) as PackageItem[];
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="section-y border-t border-line">
+    <section id="services" aria-labelledby="services-heading" className="section-y">
       <div className="container-site">
         <SectionHeading
           id="services-heading"
@@ -26,7 +26,7 @@ export default function Services({ services }: { services: SiteContent["services
               <Reveal as="li" key={i} delay={i * 0.08} className="h-full">
                 <article
                   className={`relative flex h-full flex-col rounded-[26px] p-7 transition-transform duration-500 ease-soft hover:-translate-y-1 sm:p-8 ${
-                    featured ? "bg-ink text-bg" : "border border-line bg-bg"
+                    featured ? "bg-deep text-bg" : "bg-soft/55"
                   }`}
                 >
                   {featured && (
@@ -54,7 +54,7 @@ export default function Services({ services }: { services: SiteContent["services
                       {p.description}
                     </p>
                   )}
-                  <ul className={`mt-6 space-y-3 border-t pt-6 text-[0.95rem] ${featured ? "border-bg/20" : "border-line"}`}>
+                  <ul className={`mt-6 space-y-3 border-t pt-6 text-[0.95rem] ${featured ? "border-bg/20" : "border-ink/15"}`}>
                     {(p.features || []).filter(Boolean).map((f, j) => (
                       <li key={j} className="flex gap-3">
                         <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
@@ -66,7 +66,7 @@ export default function Services({ services }: { services: SiteContent["services
                   <a
                     href="#contact"
                     className={`group flex min-h-[48px] items-center justify-between rounded-full px-6 text-sm font-medium transition-colors duration-300 ${
-                      featured ? "bg-bg text-ink hover:bg-accent hover:text-white" : "border border-line hover:border-ink"
+                      featured ? "bg-bg text-ink hover:bg-accent hover:text-white" : "border border-ink/20 hover:border-accent hover:bg-accent hover:text-white"
                     }`}
                   >
                     <span>

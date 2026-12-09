@@ -24,7 +24,7 @@ export default function PageClient({ site }: { site: SiteContent }) {
     const root = document.documentElement;
     Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     root.dataset.fonts = fonts;
-  }, [vars["--bg"], vars["--ink"], vars["--accent"], fonts]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [vars["--bg"], vars["--ink"], vars["--accent"], vars["--soft"], vars["--deep"], fonts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <MotionConfig reducedMotion="user">

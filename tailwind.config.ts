@@ -9,6 +9,8 @@ const config: Config = {
         bg: "rgb(var(--bg) / <alpha-value>)",
         ink: "rgb(var(--ink) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
+        soft: "rgb(var(--soft) / <alpha-value>)",
+        deep: "rgb(var(--deep) / <alpha-value>)",
         muted: "rgb(var(--ink) / 0.62)",
         line: "rgb(var(--ink) / 0.14)",
         surface: "rgb(var(--ink) / 0.045)",

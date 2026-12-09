@@ -7,5 +7,6 @@
   "ctaLabel": "Work with me",
   "secondaryCtaLabel": "Explore My Work",
   "video": "public/uploads/videos/sample-hero-reel.mp4",
+  "poster": "/uploads/posters/hero.jpg",
   "videoDescription": "Summer in Japan, through the lens of my personal style."
 }

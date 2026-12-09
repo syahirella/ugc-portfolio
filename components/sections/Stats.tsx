@@ -44,7 +44,7 @@ export default function Stats({ stats }: { stats: SiteContent["stats"] }) {
   const items = (stats?.items || []).filter(Boolean) as StatItem[];
   if (!items.length) return null;
   return (
-    <section aria-label={stats?.heading || "Results"} className="bg-ink text-bg">
+    <section aria-label={stats?.heading || "Results"} className="bg-deep text-bg">
       <div className="container-site section-y">
         <Reveal>
           <p className="eyebrow mb-4 flex items-center gap-3 !text-bg/60">
@@ -61,7 +61,7 @@ export default function Stats({ stats }: { stats: SiteContent["stats"] }) {
         <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {items.map((s, i) => (
             <Reveal as="li" key={i} delay={i * 0.08} className="border-t border-bg/20 pt-6">
-              <p className="font-display text-[3.4rem] leading-none text-bg sm:text-7xl">
+              <p className="font-display text-[3.4rem] leading-none text-soft sm:text-7xl">
                 <CountUp value={s.value || ""} />
               </p>
               <p className="mt-3 text-base text-bg/90">{s.label}</p>

@@ -7,6 +7,8 @@ export type SiteContent = {
     accentColor?: Maybe<string>;
     backgroundColor?: Maybe<string>;
     textColor?: Maybe<string>;
+    softColor?: Maybe<string>;
+    deepColor?: Maybe<string>;
     fontPairing?: Maybe<string>;
     showGrain?: Maybe<boolean>;
   }>;

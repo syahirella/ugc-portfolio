@@ -1,7 +1,9 @@
 {
-  "accentColor": "#B0643F",
+  "accentColor": "#B4574A",
   "backgroundColor": "#F3EDE3",
   "textColor": "#231E19",
+  "softColor": "#F0D5CB",
+  "deepColor": "#4A2B2A",
   "fontPairing": "editorial",
   "showGrain": true
 }
