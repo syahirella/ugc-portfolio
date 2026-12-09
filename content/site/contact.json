@@ -1,11 +1,12 @@
 {
   "enabled": true,
-  "heading": "Let's Bring Your Vision to Life",
-  "intro": "Have something exciting in mind? I'd love to hear from you! From creative campaigns to exciting brand experiences, let's create something worth sharing together. ♡",
+  "heading": "Let's create together!",
+  "intro": "Have a campaign in mind or think we'd be a good fit? I'd love to connect! Let's bring your brand's vision to life with a little creativity, personality and flair.",
   "email": "syahirella.work@gmail.com",
   "instagram": "https://instagram.com/syahirella",
   "tiktok": "https://tiktok.com/@syahirella",
   "otherLinks": [],
-  "showForm": true,
-  "formSuccessMessage": "Thank you — your message is on its way. I'll reply within 48 hours."
+  "showForm": false,
+  "formspreeId": "mrpkeglg",
+  "formSuccessMessage": "Drop me a message and I'll be in touch within 48 hours ♡"
 }
