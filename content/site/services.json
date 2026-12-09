@@ -1,51 +1,53 @@
 {
   "enabled": true,
   "heading": "Ways to work together",
-  "intro": "All prices in SGD. Every package includes filming, editing, 2 rounds of revisions and 30 days of usage rights for reposting and paid ads.",
+  "intro": "All prices in Singapore dollars. Every package includes filming and editing by me.",
   "showRates": true,
   "hiddenRatesLabel": "Enquire for rates",
   "packages": [
     {
       "name": "The Essential Edit",
-      "price": "$500",
-      "priceNote": "SGD",
-      "description": "A simple, authentic introduction to your brand for my audience.",
+      "price": "S$400",
+      "priceNote": "",
+      "description": "An authentic introduction to your brand through engaging, personality-led content.",
       "features": [
-        "1 TikTok video",
-        "3 Instagram Stories",
-        "2 rounds of revisions",
-        "30 days of usage rights (reposting & paid ads)"
+        "1 Instagram Reel or TikTok video",
+        "2 Instagram Story frames",
+        "1 round of minor revisions",
+        "30 days of organic reposting rights"
       ],
       "featured": false
     },
     {
       "name": "The Signature Edit",
-      "price": "$900",
-      "priceNote": "SGD",
-      "description": "Your brand across TikTok and Instagram, for stronger reach.",
+      "price": "S$650",
+      "priceNote": "",
+      "description": "A creative brand feature across TikTok and Instagram.",
       "features": [
         "1 TikTok video",
-        "1 Instagram Reel or feed post",
-        "3 Instagram Stories",
-        "2 rounds of revisions",
-        "30 days of usage rights (reposting & paid ads)"
+        "1 Instagram Reel (cross-posted content)",
+        "3 Instagram Story frames",
+        "Creative concept & styling",
+        "2 rounds of minor revisions",
+        "30 days of organic reposting rights"
       ],
       "featured": true
     },
     {
       "name": "The Luxe Edit",
-      "price": "$1,200",
-      "priceNote": "SGD",
-      "description": "The full campaign: more content, more touchpoints, more impact.",
+      "price": "S$950",
+      "priceNote": "",
+      "description": "A more immersive brand campaign with multiple creative touchpoints.",
       "features": [
-        "2 TikTok videos",
-        "1 Instagram Reel or feed post",
-        "6 Instagram Stories",
-        "2 rounds of revisions",
-        "30 days of usage rights (reposting & paid ads)"
+        "2 Instagram Reel or TikTok videos (cross-posted content)",
+        "1 feed post",
+        "5 Instagram Story frames",
+        "Creative concepts, styling & storytelling",
+        "2 rounds of minor revisions",
+        "30 days of organic reposting rights"
       ],
       "featured": false
     }
   ],
-  "addOns": "First-time partners get 20% off, and monthly retainers 25% off. Longer usage rights: 60 days +$100, 90 days +$200. First draft in 5–7 days (rush +25%). Gifted collaborations are considered if the product value covers the rate."
+  "addOns": "Individual deliverables and custom packages are available upon request. Paid advertising rights, extended usage, exclusivity and rush delivery are quoted separately. Gifted collaborations are considered selectively based on brand alignment."
 }
