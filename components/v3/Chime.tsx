@@ -30,7 +30,7 @@ export default function Chime() {
     // Warm and rounded: high frequencies gently rolled off.
     const warm = ac.createBiquadFilter();
     warm.type = "lowpass";
-    warm.frequency.value = 1800;
+    warm.frequency.value = 1300;
     warm.Q.value = 0.3;
     const pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
     if (pan) pan.pan.value = (Math.random() - 0.5) * 0.5;
@@ -45,19 +45,19 @@ export default function Chime() {
     const tine = (hz: number, at: number, vol: number) => {
       const g = ac.createGain();
       g.gain.setValueAtTime(0.0001, at);
-      g.gain.exponentialRampToValueAtTime(vol, at + 0.025); // gentle start, no click
-      g.gain.exponentialRampToValueAtTime(0.0001, at + 2.2); // long, calm fade
+      g.gain.exponentialRampToValueAtTime(vol, at + 0.05); // soft, unhurried start, no click
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 2.4); // long, calm fade
       g.connect(warm);
       const body = ac.createOscillator();
       body.type = "sine";
       body.frequency.value = hz;
       body.connect(g);
       body.start(at);
-      body.stop(at + 2.3);
+      body.stop(at + 2.5);
 
       const shimmerGain = ac.createGain();
       shimmerGain.gain.setValueAtTime(0.0001, at);
-      shimmerGain.gain.exponentialRampToValueAtTime(vol * 0.18, at + 0.02);
+      shimmerGain.gain.exponentialRampToValueAtTime(vol * 0.08, at + 0.04);
       shimmerGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.45);
       shimmerGain.connect(warm);
       const shimmer = ac.createOscillator();
@@ -68,9 +68,9 @@ export default function Chime() {
       shimmer.stop(at + 0.5);
     };
 
-    tine(f, now, 0.06);
+    tine(f, now, 0.035);
     // Like a wind chime: sometimes a second, quieter note answers softly.
-    if (Math.random() < 0.45) tine(NOTES[(i + 2) % NOTES.length], now + 0.16 + Math.random() * 0.1, 0.025);
+    if (Math.random() < 0.45) tine(NOTES[(i + 2) % NOTES.length], now + 0.2 + Math.random() * 0.12, 0.014);
   };
 
   useEffect(() => {
