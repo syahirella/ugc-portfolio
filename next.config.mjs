@@ -15,6 +15,8 @@ const nextConfig = {
     return [
       { source: "/admin", destination: "/keystatic", permanent: false },
       { source: "/admin/:path*", destination: "/keystatic", permanent: false },
+      // The pastel design is now the main page, so old /v3 links land there.
+      { source: "/v3", destination: "/", permanent: false },
     ];
   },
   async headers() {
