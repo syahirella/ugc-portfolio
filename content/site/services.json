@@ -6,7 +6,7 @@
   "hiddenRatesLabel": "Enquire for rates",
   "packages": [
     {
-      "name": "Starter",
+      "name": "The Essential Edit",
       "price": "$500",
       "priceNote": "SGD",
       "description": "A simple, authentic introduction to your brand for my audience.",
@@ -19,7 +19,7 @@
       "featured": false
     },
     {
-      "name": "Standard",
+      "name": "The Signature Edit",
       "price": "$900",
       "priceNote": "SGD",
       "description": "Your brand across TikTok and Instagram, for stronger reach.",
@@ -33,7 +33,7 @@
       "featured": true
     },
     {
-      "name": "Premium",
+      "name": "The Luxe Edit",
       "price": "$1,200",
       "priceNote": "SGD",
       "description": "The full campaign: more content, more touchpoints, more impact.",
