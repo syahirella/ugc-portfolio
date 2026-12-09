@@ -2,19 +2,17 @@
 import { useEffect, useRef, useState } from "react";
 
 const KEY = "syahirella-petal-sound";
-// Soft, high notes (pentatonic), so any two clicks sound gentle together.
-const NOTES = [1046.5, 1174.66, 1318.51, 1567.98, 1760];
+// Warm, gentle notes (C major pentatonic, middle range) — any two sound lovely together.
+const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
 
 /**
- * A soft, soothing "petal" sound on every click: a light airy brush, like a
- * petal falling past, with a faint glassy bell underneath. Made with the
- * browser's own audio (no sound files). A small switch in the corner turns
- * it on or off, and the visitor's choice is remembered.
+ * A soft, bell-like chime on every click, like a kalimba or a wind chime in
+ * a light breeze. Made with the browser's own audio (no sound files). A small
+ * switch in the corner turns it on or off, and the visitor's choice is remembered.
  */
 export default function Chime() {
   const [on, setOn] = useState(true);
   const ctx = useRef<AudioContext | null>(null);
-  const noise = useRef<AudioBuffer | null>(null);
   const last = useRef(-1);
 
   useEffect(() => {
@@ -27,64 +25,52 @@ export default function Chime() {
     ctx.current ??= new Ctx();
     const ac = ctx.current;
     if (ac.state === "suspended") ac.resume();
-    const t = ac.currentTime;
+    const now = ac.currentTime;
 
-    const master = ac.createGain();
-    master.gain.value = 0.9;
+    // Warm and rounded: high frequencies gently rolled off.
+    const warm = ac.createBiquadFilter();
+    warm.type = "lowpass";
+    warm.frequency.value = 1800;
+    warm.Q.value = 0.3;
     const pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
-    if (pan) pan.pan.value = (Math.random() - 0.5) * 0.6;
-    (pan ? master.connect(pan) : master).connect(ac.destination);
+    if (pan) pan.pan.value = (Math.random() - 0.5) * 0.5;
+    (pan ? warm.connect(pan) : warm).connect(ac.destination);
 
-    // 1) The airy brush: soft noise swept downward, like a petal drifting past.
-    if (!noise.current) {
-      const len = Math.floor(ac.sampleRate * 0.9);
-      const buf = ac.createBuffer(1, len, ac.sampleRate);
-      const d = buf.getChannelData(0);
-      let prev = 0;
-      for (let i = 0; i < len; i++) {
-        prev = prev * 0.6 + (Math.random() * 2 - 1) * 0.4; // slightly warmer than white noise
-        d[i] = prev;
-      }
-      noise.current = buf;
-    }
-    const air = ac.createBufferSource();
-    air.buffer = noise.current;
-    const sweep = ac.createBiquadFilter();
-    sweep.type = "bandpass";
-    sweep.Q.value = 1.4;
-    const startF = 2600 + Math.random() * 900;
-    sweep.frequency.setValueAtTime(startF, t);
-    sweep.frequency.exponentialRampToValueAtTime(startF * 0.32, t + 0.55);
-    const airGain = ac.createGain();
-    airGain.gain.setValueAtTime(0.0001, t);
-    airGain.gain.exponentialRampToValueAtTime(0.07, t + 0.07);
-    airGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
-    air.connect(sweep).connect(airGain).connect(master);
-    air.start(t);
-    air.stop(t + 0.7);
-
-    // 2) A faint, glassy bell that fades slowly.
     let i = Math.floor(Math.random() * NOTES.length);
     if (i === last.current) i = (i + 2) % NOTES.length;
     last.current = i;
-    const soft = ac.createBiquadFilter();
-    soft.type = "lowpass";
-    soft.frequency.value = 2400;
-    const bell = ac.createGain();
-    bell.gain.setValueAtTime(0.0001, t + 0.03);
-    bell.gain.exponentialRampToValueAtTime(0.045, t + 0.06);
-    bell.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
-    soft.connect(bell).connect(master);
-    [[NOTES[i], 1], [NOTES[i] * 1.5, 0.18]].forEach(([hz, amp]) => {
-      const osc = ac.createOscillator();
+    const f = NOTES[i];
+
+    // One kalimba-like "tine": a pure tone with a soft, fast-fading shimmer on top.
+    const tine = (hz: number, at: number, vol: number) => {
       const g = ac.createGain();
-      osc.type = "sine";
-      osc.frequency.value = hz;
-      g.gain.value = amp;
-      osc.connect(g).connect(soft);
-      osc.start(t + 0.03);
-      osc.stop(t + 1.8);
-    });
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(vol, at + 0.025); // gentle start, no click
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 2.2); // long, calm fade
+      g.connect(warm);
+      const body = ac.createOscillator();
+      body.type = "sine";
+      body.frequency.value = hz;
+      body.connect(g);
+      body.start(at);
+      body.stop(at + 2.3);
+
+      const shimmerGain = ac.createGain();
+      shimmerGain.gain.setValueAtTime(0.0001, at);
+      shimmerGain.gain.exponentialRampToValueAtTime(vol * 0.18, at + 0.02);
+      shimmerGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.45);
+      shimmerGain.connect(warm);
+      const shimmer = ac.createOscillator();
+      shimmer.type = "sine";
+      shimmer.frequency.value = hz * 2.76; // the bright overtone of a real kalimba tine
+      shimmer.connect(shimmerGain);
+      shimmer.start(at);
+      shimmer.stop(at + 0.5);
+    };
+
+    tine(f, now, 0.06);
+    // Like a wind chime: sometimes a second, quieter note answers softly.
+    if (Math.random() < 0.45) tine(NOTES[(i + 2) % NOTES.length], now + 0.16 + Math.random() * 0.1, 0.025);
   };
 
   useEffect(() => {
