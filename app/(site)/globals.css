@@ -73,3 +73,37 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* Hide scrollbars on horizontal carousels but keep them scrollable */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ───── New design (/new): cursor and effects ───── */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor, html.has-custom-cursor a, html.has-custom-cursor button, html.has-custom-cursor [role="button"], html.has-custom-cursor label { cursor: none; }
+  html.has-custom-cursor input, html.has-custom-cursor textarea, html.has-custom-cursor select { cursor: text; }
+}
+.cursor-particle {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% -50%;
+  color: rgb(var(--accent));
+  font-size: 12px;
+  line-height: 1;
+}
+.cursor-sparkle { animation: cursor-sparkle 0.9s ease-out forwards; }
+.cursor-burst { font-size: 14px; animation: cursor-burst 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes cursor-sparkle {
+  from { opacity: 0.9; transform: translate(0, 0) scale(1) rotate(0deg); }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(90deg); }
+}
+@keyframes cursor-burst {
+  from { opacity: 1; transform: translate(0, 0) scale(0.6); }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1); }
+}
+.spin-slow { animation: spin 16s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-letter { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s; }
+@media (hover: hover) {
+  .hero-letter:hover { transform: translateY(-0.08em) rotate(-4deg); color: rgb(var(--accent)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow { animation: none; }
+  .hero-letter:hover { transform: none; }
+}
