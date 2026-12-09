@@ -1,4 +1,5 @@
 import { config, fields, singleton } from "@keystatic/core";
+import { BODY_FONTS, DEFAULT_FONTS, HEADING_FONTS, NAME_FONTS, options } from "./lib/fontChoices";
 
 /**
  * Keystatic editor configuration.
@@ -80,9 +81,27 @@ export default config({
         textColor: hex("Text colour", "Main text colour. Keep it dark for readability. Default: #231E19 (espresso)."),
         softColor: hex("Soft colour", "A light pastel used for coloured bands, cards and the shapes behind your photos. Default: #F0D5CB (blush)."),
         deepColor: hex("Deep colour", "A rich dark colour for the results band, the highlighted package and the footer. Default: #4A2B2A (cocoa)."),
+        nameFont: fields.select({
+          label: "✿ Font for your name",
+          description: "The big “Syahirella” at the top of your main page. Handwritten ones look lovely here.",
+          options: options(NAME_FONTS),
+          defaultValue: DEFAULT_FONTS.nameFont,
+        }),
+        headingFont: fields.select({
+          label: "✿ Font for headings",
+          description: "Section titles, the ribbon words, prices and the little notes. Pick a readable one: headings have lots of words.",
+          options: options(HEADING_FONTS),
+          defaultValue: DEFAULT_FONTS.headingFont,
+        }),
+        bodyFont: fields.select({
+          label: "✿ Font for normal text",
+          description: "Paragraphs, buttons and menus. Keep it simple and easy to read.",
+          options: options(BODY_FONTS),
+          defaultValue: DEFAULT_FONTS.bodyFont,
+        }),
         fontPairing: fields.select({
-          label: "Font pairing",
-          description: "Pick the style of your headings and body text.",
+          label: "Font pairing (classic design only)",
+          description: "Only changes the old design at /classic. For your main page, use the three ✿ font options above.",
           options: [
             { value: "editorial", label: "Editorial: Instrument Serif + Hanken Grotesk" },
             { value: "soft", label: "Soft modern: Fraunces + Figtree" },

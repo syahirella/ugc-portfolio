@@ -4,6 +4,9 @@ type Maybe<T> = T | null | undefined;
 
 export type SiteContent = {
   theme?: Maybe<{
+    nameFont?: Maybe<string>;
+    headingFont?: Maybe<string>;
+    bodyFont?: Maybe<string>;
     accentColor?: Maybe<string>;
     backgroundColor?: Maybe<string>;
     textColor?: Maybe<string>;

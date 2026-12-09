@@ -19,6 +19,7 @@ import Polaroid from "./Polaroid";
 import Menu from "./Menu";
 import Wave from "./Wave";
 import Chime from "./Chime";
+import { BODY_FONTS, DEFAULT_FONTS, HEADING_FONTS, NAME_FONTS, pick } from "@/lib/fontChoices";
 
 /** A tiny five-petal sakura blossom used as the cursor dot. */
 function Sakura() {
@@ -36,11 +37,25 @@ function Sakura() {
 
 /** Third design: pastel sakura, strawberry matcha and pistachio. Same content as the other pages. */
 export default function PageClientV3({ site }: { site: SiteContent }) {
+  // Fonts picked in the editor (Look & feel → ✿ fonts).
+  const nameF = pick(NAME_FONTS, site.theme?.nameFont, DEFAULT_FONTS.nameFont);
+  const headF = pick(HEADING_FONTS, site.theme?.headingFont, DEFAULT_FONTS.headingFont);
+  const bodyF = pick(BODY_FONTS, site.theme?.bodyFont, DEFAULT_FONTS.bodyFont);
+  const vars: Record<string, string> = {
+    ...V3_VARS,
+    "--font-display": `var(${headF.css})`,
+    "--font-body": `var(${bodyF.css})`,
+    "--font-name": `var(${nameF.css})`,
+    "--name-style": nameF.italic ? "italic" : "normal",
+    "--name-scale": String(nameF.scale ?? 1),
+    "--name-tracking": nameF.italic ? "-0.02em" : "0em",
+  };
+
   useEffect(() => {
     const root = document.documentElement;
-    Object.entries(V3_VARS).forEach(([k, v]) => root.style.setProperty(k, v));
+    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     root.dataset.fonts = "soft";
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const stats = (site.stats?.items || []).filter(Boolean) as StatItem[];
   const ribbon = (site.portfolio?.ribbonWords || []).map((w) => w?.trim()).filter(Boolean) as string[];
@@ -48,7 +63,7 @@ export default function PageClientV3({ site }: { site: SiteContent }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div data-fonts="soft" style={V3_VARS as React.CSSProperties} className="v3 relative min-h-screen overflow-x-clip bg-bg text-ink">
+      <div data-fonts="soft" style={vars as React.CSSProperties} className="v3 relative font-sans [font-synthesis:none] min-h-screen overflow-x-clip bg-bg text-ink">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-bg">
           Skip to content
         </a>

@@ -1,4 +1,7 @@
 {
+  "nameFont": "playfair",
+  "headingFont": "fraunces",
+  "bodyFont": "figtree",
   "accentColor": "#B4574A",
   "backgroundColor": "#F3EDE3",
   "textColor": "#231E19",

@@ -122,7 +122,8 @@ Sidebar → **Look & feel (colours and fonts)** (under *Site settings*). Colours
 - **Text colour:** keep it dark. Default `#231E19` (espresso).
 - **Soft colour:** a light pastel for the brand-logo band, package cards, testimonials, the form and the shapes behind your photos. Default `#F0D5CB` (blush).
 - **Deep colour:** a rich dark colour for the results band and the footer. Default `#4A2B2A` (cocoa).
-- **Font pairing:** *Editorial* (Instrument Serif + Hanken Grotesk) or *Soft modern* (Fraunces + Figtree).
+- **✿ Font for your name / ✿ Font for headings / ✿ Font for normal text:** pick from the lists to change the fonts on your main page. The name list includes handwritten scripts (Great Vibes, Parisienne, Allura, Pinyon Script, Sacramento, Dancing Script, Caveat) and elegant italics. Save, then refresh the site after about 2 minutes.
+- **Font pairing (classic design only):** only changes the old design at /classic.
 - **Subtle film grain:** tick or untick.
 
 > Make sure text stays easy to read: dark text on a light background. If in doubt, put the default codes above back in.
