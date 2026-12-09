@@ -153,3 +153,5 @@ section[id] { scroll-margin-top: 4.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .petal, .blob, .name-gradient, .floaty { animation: none; }
 }
+.sakura-spin { animation: spin 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .sakura-spin { animation: none; } }

@@ -6,6 +6,10 @@ import SmartImage from "../ui/SmartImage";
 import { ArrowIcon, PauseIcon, PlayIcon } from "../ui/Icons";
 import Magnetic from "../v2/Magnetic";
 import { CountUp } from "../sections/Stats";
+import { Playfair_Display } from "next/font/google";
+
+// An elegant italic for the name with a clear, easy-to-read "y".
+const nameFont = Playfair_Display({ subsets: ["latin"], style: "italic", weight: "500", display: "swap" });
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const tile = (d: number) => ({
@@ -43,7 +47,7 @@ export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat
           <div aria-hidden className="blob blob-2 absolute -bottom-20 left-10 h-56 w-56 bg-[rgb(var(--pista))] blur-2xl" />
           <div className="relative">
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink/70">{h.eyebrow}</p>
-            <h1 className="name-gradient mt-5 font-display text-[clamp(3.8rem,15vw,9.5rem)] italic leading-[0.88]">
+            <h1 className={`name-gradient -ml-[0.1em] mt-5 inline-block pb-[0.2em] pl-[0.1em] pr-[0.12em] text-[clamp(3.6rem,14vw,8.8rem)] leading-[1] tracking-[-0.02em] ${nameFont.className}`}>
               {h.name || "Your Name"}
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/80 sm:text-xl">{h.headline}</p>

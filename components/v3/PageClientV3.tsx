@@ -19,6 +19,20 @@ import Polaroid from "./Polaroid";
 import Menu from "./Menu";
 import Wave from "./Wave";
 
+/** A tiny five-petal sakura blossom used as the cursor dot. */
+function Sakura() {
+  const petal = "M0,0 C-3.4,-2.6 -3.6,-7 -1.3,-9 L0,-7.6 L1.3,-9 C3.6,-7 3.4,-2.6 0,0 Z";
+  return (
+    <svg viewBox="-10 -10 20 20" className="sakura-spin h-[22px] w-[22px] drop-shadow-[0_1px_2px_rgba(201,74,107,0.35)]">
+      {[0, 72, 144, 216, 288].map((r) => (
+        <path key={r} d={petal} transform={`rotate(${r})`} fill="#F7A8BD" stroke="#E07A96" strokeWidth="0.5" />
+      ))}
+      <circle r="1.9" fill="#C94A6B" />
+      <circle r="0.8" fill="#FFF1C9" />
+    </svg>
+  );
+}
+
 /** Third design: pastel sakura, strawberry matcha and pistachio. Same content as the other pages. */
 export default function PageClientV3({ site }: { site: SiteContent }) {
   useEffect(() => {
@@ -37,7 +51,7 @@ export default function PageClientV3({ site }: { site: SiteContent }) {
           Skip to content
         </a>
         <ScrollProgress />
-        <Cursor trail={["✿", "❀", "·"]} burst={["✿", "♡", "❀"]} colors={PETAL_COLOURS} />
+        <Cursor trail={["✿", "❀", "·"]} burst={["✿", "♡", "❀"]} colors={PETAL_COLOURS} dot={<Sakura />} />
         <Petals />
         <Header site={site} />
         <main id="main">

@@ -13,7 +13,8 @@ export default function Cursor({
   trail = ["✦", "·"],
   burst = ["✦", "♡"],
   colors,
-}: { trail?: string[]; burst?: string[]; colors?: string[] } = {}) {
+  dot,
+}: { trail?: string[]; burst?: string[]; colors?: string[]; dot?: React.ReactNode } = {}) {
   const [enabled, setEnabled] = useState(false);
   const [mode, setMode] = useState<Mode>("default");
   const [label, setLabel] = useState("");
@@ -137,7 +138,7 @@ export default function Cursor({
         </motion.div>
       </motion.div>
       <motion.div className="absolute left-0 top-0" style={{ x, y }} animate={{ opacity: hidden || mode === "play" ? 0 : 1 }}>
-        <div className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent" />
+        <div className="-translate-x-1/2 -translate-y-1/2">{dot || <div className="h-1.5 w-1.5 rounded-full bg-accent" />}</div>
       </motion.div>
     </div>
   );
