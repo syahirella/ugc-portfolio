@@ -2,18 +2,16 @@
 import { useEffect, useRef, useState } from "react";
 
 const KEY = "syahirella-petal-sound";
-// Warm, gentle notes (C major pentatonic, middle range) — any two sound lovely together.
-const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
 
 /**
- * A soft, bell-like chime on every click, like a kalimba or a wind chime in
- * a light breeze. Made with the browser's own audio (no sound files). A small
- * switch in the corner turns it on or off, and the visitor's choice is remembered.
+ * A cute, soft "pop" on every click, like a little bubble popping. Each pop
+ * is a slightly different pitch. Made with the browser's own audio (no sound
+ * files). A small switch in the corner turns it on or off, and the visitor's
+ * choice is remembered.
  */
 export default function Chime() {
   const [on, setOn] = useState(true);
   const ctx = useRef<AudioContext | null>(null);
-  const last = useRef(-1);
 
   useEffect(() => {
     if (localStorage.getItem(KEY) === "off") setOn(false);
@@ -25,52 +23,42 @@ export default function Chime() {
     ctx.current ??= new Ctx();
     const ac = ctx.current;
     if (ac.state === "suspended") ac.resume();
-    const now = ac.currentTime;
+    const t = ac.currentTime;
 
-    // Warm and rounded: high frequencies gently rolled off.
-    const warm = ac.createBiquadFilter();
-    warm.type = "lowpass";
-    warm.frequency.value = 1800;
-    warm.Q.value = 0.3;
+    const soft = ac.createBiquadFilter();
+    soft.type = "lowpass";
+    soft.frequency.value = 2600;
     const pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
-    if (pan) pan.pan.value = (Math.random() - 0.5) * 0.5;
-    (pan ? warm.connect(pan) : warm).connect(ac.destination);
+    if (pan) pan.pan.value = (Math.random() - 0.5) * 0.4;
+    (pan ? soft.connect(pan) : soft).connect(ac.destination);
 
-    let i = Math.floor(Math.random() * NOTES.length);
-    if (i === last.current) i = (i + 2) % NOTES.length;
-    last.current = i;
-    const f = NOTES[i];
+    // The "pop": a round tone that swoops quickly upward, then vanishes.
+    const base = 330 + Math.random() * 160;
+    const osc = ac.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(base, t);
+    osc.frequency.exponentialRampToValueAtTime(base * 3.2, t + 0.045);
+    osc.frequency.exponentialRampToValueAtTime(base * 2.6, t + 0.12);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.16, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    osc.connect(g).connect(soft);
+    osc.start(t);
+    osc.stop(t + 0.16);
 
-    // One kalimba-like "tine": a pure tone with a soft, fast-fading shimmer on top.
-    const tine = (hz: number, at: number, vol: number) => {
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, at);
-      g.gain.exponentialRampToValueAtTime(vol, at + 0.025); // gentle start, no click
-      g.gain.exponentialRampToValueAtTime(0.0001, at + 2.2); // long, calm fade
-      g.connect(warm);
-      const body = ac.createOscillator();
-      body.type = "sine";
-      body.frequency.value = hz;
-      body.connect(g);
-      body.start(at);
-      body.stop(at + 2.3);
-
-      const shimmerGain = ac.createGain();
-      shimmerGain.gain.setValueAtTime(0.0001, at);
-      shimmerGain.gain.exponentialRampToValueAtTime(vol * 0.18, at + 0.02);
-      shimmerGain.gain.exponentialRampToValueAtTime(0.0001, at + 0.45);
-      shimmerGain.connect(warm);
-      const shimmer = ac.createOscillator();
-      shimmer.type = "sine";
-      shimmer.frequency.value = hz * 2.76; // the bright overtone of a real kalimba tine
-      shimmer.connect(shimmerGain);
-      shimmer.start(at);
-      shimmer.stop(at + 0.5);
-    };
-
-    tine(f, now, 0.06);
-    // Like a wind chime: sometimes a second, quieter note answers softly.
-    if (Math.random() < 0.45) tine(NOTES[(i + 2) % NOTES.length], now + 0.16 + Math.random() * 0.1, 0.025);
+    // A tiny, quieter "bloop" echo right after, for extra cuteness.
+    const echo = ac.createOscillator();
+    echo.type = "sine";
+    echo.frequency.setValueAtTime(base * 2.2, t + 0.05);
+    echo.frequency.exponentialRampToValueAtTime(base * 3.6, t + 0.09);
+    const eg = ac.createGain();
+    eg.gain.setValueAtTime(0.0001, t + 0.05);
+    eg.gain.exponentialRampToValueAtTime(0.045, t + 0.058);
+    eg.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    echo.connect(eg).connect(soft);
+    echo.start(t + 0.05);
+    echo.stop(t + 0.15);
   };
 
   useEffect(() => {
