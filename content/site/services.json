@@ -1,50 +1,42 @@
 {
   "enabled": true,
-  "heading": "Ways to work together",
+  "heading": "Let's work together",
   "intro": "All prices in Singapore dollars. Every package includes filming and editing by me.",
   "showRates": true,
   "hiddenRatesLabel": "Enquire for rates",
   "packages": [
     {
       "name": "The Essential Edit",
-      "price": "S$400",
-      "priceNote": "",
+      "price": "S$500",
       "description": "An authentic introduction to your brand through engaging, personality-led content.",
       "features": [
         "1 Instagram Reel or TikTok video",
-        "2 Instagram Story frames",
-        "1 round of minor revisions",
-        "30 days of organic reposting rights"
+        "1 Instagram Story frames",
+        "Creative concept"
       ],
-      "featured": false
+      "featured": true
     },
     {
       "name": "The Signature Edit",
-      "price": "S$650",
-      "priceNote": "",
+      "price": "S$750",
       "description": "A creative brand feature across TikTok and Instagram.",
       "features": [
-        "1 TikTok video",
-        "1 Instagram Reel (cross-posted content)",
-        "3 Instagram Story frames",
-        "Creative concept & styling",
-        "2 rounds of minor revisions",
-        "30 days of organic reposting rights"
+        "1 Instagram Reel & TikTok video (cross-posted content)",
+        "3-4 Instagram Story frames",
+        "Creative concept & styling"
       ],
       "featured": true
     },
     {
       "name": "The Luxe Edit",
-      "price": "S$950",
-      "priceNote": "",
+      "price": "S$900",
       "description": "A more immersive brand campaign with multiple creative touchpoints.",
       "features": [
-        "2 Instagram Reel or TikTok videos (cross-posted content)",
+        "2 Instagram Reels",
+        "2 TikTok videos (cross-posted content)",
+        "3-4 Instagram Story frames",
         "1 feed post",
-        "5 Instagram Story frames",
-        "Creative concepts, styling & storytelling",
-        "2 rounds of minor revisions",
-        "30 days of organic reposting rights"
+        "Creative concepts, styling & storytelling"
       ],
       "featured": false
     }
