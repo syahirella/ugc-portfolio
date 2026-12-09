@@ -64,6 +64,7 @@ export default function VideoCard({ item, priority = false }: { item: PortfolioI
   return (
     <div
       ref={cardRef}
+      data-no-chime
       className="group relative aspect-[9/16] overflow-hidden rounded-[22px] bg-surface"
       onMouseEnter={canHover ? play : undefined}
       onMouseLeave={canHover ? pause : undefined}
@@ -132,7 +133,7 @@ export default function VideoCard({ item, priority = false }: { item: PortfolioI
         onClick={toggleSound}
         aria-label={muted ? `Turn sound on for ${item.title || "this video"}` : `Mute ${item.title || "this video"}`}
         aria-pressed={!muted}
-        className="absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center rounded-full bg-bg/85 text-ink backdrop-blur transition hover:bg-bg"
+        className="absolute right-3 top-3 z-20 grid h-9 w-9 before:absolute before:-inset-2 before:content-[''] place-items-center rounded-full bg-bg/85 text-ink backdrop-blur transition hover:bg-bg"
       >
         {muted ? <SoundOffIcon className="h-4 w-4" /> : <SoundOnIcon className="h-4 w-4" />}
       </button>

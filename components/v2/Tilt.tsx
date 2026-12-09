@@ -15,7 +15,7 @@ export default function Tilt({ children, className, max = 7 }: { children: React
   return (
     <motion.div
       ref={ref}
-      className={`group/tilt relative [transform-style:preserve-3d] ${className || ""}`}
+      className={`group/tilt relative ${className || ""}`}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse" || !ref.current) return;
