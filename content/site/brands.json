@@ -8,11 +8,11 @@
     },
     {
       "name": "SK Jewellery",
-      "logo": "/uploads/brands/items/1/logo.webp"
+      "logo": "/uploads/brands/items/1/logo.png"
     },
     {
       "name": "Good Totes",
-      "logo": "/uploads/brands/items/2/logo.avif"
+      "logo": "/uploads/brands/items/2/logo.png"
     },
     {
       "name": "Charles & Keith",
@@ -28,7 +28,7 @@
     },
     {
       "name": "Sudio",
-      "logo": "/uploads/brands/items/6/logo.webp"
+      "logo": "/uploads/brands/items/6/logo.png"
     },
     {
       "name": "Ulike",
@@ -36,11 +36,11 @@
     },
     {
       "name": "Sensodyne",
-      "logo": "/uploads/brands/items/8/logo.jpg"
+      "logo": "/uploads/brands/items/8/logo.png"
     },
     {
       "name": "Medicube",
-      "logo": "/uploads/brands/items/9/logo.webp"
+      "logo": "/uploads/brands/items/9/logo.png"
     },
     {
       "name": "d'Alba",
@@ -52,11 +52,11 @@
     },
     {
       "name": "PhotoNow",
-      "logo": "/uploads/brands/items/12/logo.webp"
+      "logo": "/uploads/brands/items/12/logo.png"
     },
     {
       "name": "Skintific",
-      "logo": "/uploads/brands/items/13/logo.webp"
+      "logo": "/uploads/brands/items/13/logo.png"
     }
   ]
 }
