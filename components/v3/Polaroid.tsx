@@ -27,7 +27,7 @@ export default function Polaroid({ about }: { about: SiteContent["about"] }) {
           <div className="relative aspect-[4/5] overflow-hidden bg-soft">
             {a.photo && <SmartImage src={a.photo} alt={a.photoAlt || ""} fill sizes="380px" className="object-cover" />}
           </div>
-          <figcaption className="absolute inset-x-0 bottom-4 text-center font-display text-2xl italic text-accent">hi, it&apos;s me ✿</figcaption>
+          <figcaption className="absolute inset-x-0 bottom-4 text-center font-display text-2xl italic text-accent">{a.photoCaption || "hi, it’s me ✿"}</figcaption>
         </motion.figure>
         <div className="md:col-span-7">
           <Heading id="about-heading" label="About me" text={a.heading} />

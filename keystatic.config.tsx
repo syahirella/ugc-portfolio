@@ -283,6 +283,10 @@ export default config({
           label: "Describe your photo (accessibility)",
           description: "e.g. “Jane smiling, holding a skincare bottle”.",
         }),
+        photoCaption: fields.text({
+          label: "Photo caption",
+          description: "The handwritten words under your polaroid photo, e.g. “the girl behind it all ✿”.",
+        }),
         facts: fields.array(
           fields.object({
             label: fields.text({ label: "Label", description: "e.g. “Niches”" }),
