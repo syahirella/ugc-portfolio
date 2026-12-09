@@ -6,8 +6,7 @@
   "hiddenRatesLabel": "Enquire for rates",
   "packages": [
     {
-      "name": "The Social Edit",
-      "priceNote": "Enquire for rates",
+      "price": "The Social Edit",
       "description": "Simple, engaging content that introduces your brand to my audience in an authentic and relatable way.",
       "features": [
         "1 Instagram Reel or TikTok video ",
@@ -18,8 +17,7 @@
       "featured": false
     },
     {
-      "name": "The Brand Edit",
-      "price": "Enquire for rates",
+      "price": "The Brand Edit",
       "priceNote": "per video",
       "description": "Bringing your brand's vision to life through creative concepts, personal style and thoughtfully curated visuals.",
       "features": [
