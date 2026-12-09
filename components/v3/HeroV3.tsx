@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { SiteContent, StatItem } from "@/lib/types";
 import SmartImage from "../ui/SmartImage";
-import { ArrowIcon, PauseIcon, PlayIcon } from "../ui/Icons";
+import { ArrowIcon, PauseIcon, PlayIcon, SoundOffIcon, SoundOnIcon } from "../ui/Icons";
 import Magnetic from "../v2/Magnetic";
 import { CountUp } from "../sections/Stats";
 import { Playfair_Display } from "next/font/google";
@@ -24,18 +24,88 @@ export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const userMuted = useRef(false); // the visitor turned sound off themselves
 
+  // Play with sound. Browsers only allow sound after the visitor has clicked or
+  // tapped the page, so if it's blocked we play silently and switch the sound on
+  // at their first click / tap / key press anywhere.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (reduce || window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.pause();
-    else v.play().catch(() => {});
+    if (reduce || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.pause();
+      return;
+    }
+    v.muted = false;
+    v.play()
+      .then(() => setMuted(false))
+      .catch(() => {
+        v.muted = true;
+        setMuted(true);
+        v.play().catch(() => {});
+      });
+
+    const unlock = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.("[data-hero-video]")) return; // the video's own tap handles it
+      if (userMuted.current || !v.muted) return;
+      v.muted = false;
+      setMuted(false);
+      if (v.paused) v.play().catch(() => {});
+    };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
   }, [reduce, h.video]);
+
+  // Stay quiet when a portfolio video starts, and pause while scrolled away.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const onOther = () => v.pause();
+    window.addEventListener("ugc:video-play", onOther);
+    let wasPlaying = false;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) {
+        if (!v.paused) {
+          wasPlaying = true;
+          v.pause();
+        }
+      } else if (wasPlaying) {
+        v.play().catch(() => {});
+        wasPlaying = false;
+      }
+    }, { threshold: 0.25 });
+    io.observe(v);
+    return () => {
+      window.removeEventListener("ugc:video-play", onOther);
+      io.disconnect();
+    };
+  }, [h.video]);
+
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
+    // First tap on a silent video turns the sound on instead of pausing it.
+    if (v.muted && !userMuted.current) {
+      v.muted = false;
+      setMuted(false);
+      if (v.paused) v.play().catch(() => {});
+      return;
+    }
     if (v.paused) v.play().catch(() => {});
     else v.pause();
+  };
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    userMuted.current = v.muted;
+    setMuted(v.muted);
+    if (!v.muted && v.paused) v.play().catch(() => {});
   };
 
   return (
@@ -71,7 +141,8 @@ export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat
         {/* Video tile */}
         <motion.div {...tile(0.12)} className="relative col-span-2 row-span-1 lg:col-span-5 lg:row-span-3">
           <div
-            data-cursor={playing ? "Pause" : "Play"}
+            data-hero-video
+            data-cursor={muted ? "Sound" : playing ? "Pause" : "Play"}
             onClick={toggle}
             className="relative mx-auto aspect-[9/16] max-h-[78vh] overflow-hidden rounded-[32px] bg-soft shadow-[0_30px_70px_-30px_rgb(var(--ink)/0.5)] lg:h-full lg:max-h-none lg:w-full lg:aspect-auto lg:min-h-[640px]"
           >
@@ -107,6 +178,21 @@ export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat
                 className="absolute bottom-4 right-4 grid h-11 w-11 place-items-center rounded-full bg-bg/85 backdrop-blur"
               >
                 {playing ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
+              </button>
+            )}
+            {h.video && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleSound();
+                }}
+                aria-label={muted ? "Turn showreel sound on" : "Mute showreel"}
+                aria-pressed={!muted}
+                className={`absolute bottom-4 left-4 inline-flex h-11 items-center gap-2 rounded-full bg-bg/85 px-4 text-xs font-medium backdrop-blur transition ${muted ? "ring-2 ring-accent/50" : ""}`}
+              >
+                {muted ? <SoundOffIcon className="h-4 w-4" /> : <SoundOnIcon className="h-4 w-4" />}
+                {muted ? "Tap for sound" : "Sound on"}
               </button>
             )}
           </div>
