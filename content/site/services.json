@@ -6,6 +6,7 @@
   "hiddenRatesLabel": "Enquire for rates",
   "packages": [
     {
+      "name": "Social media features",
       "price": "The Social Edit",
       "description": "Authentic, personality-led content that introduces your brand to my audience in an authentic and relatable way.",
       "features": [
@@ -16,6 +17,7 @@
       "featured": false
     },
     {
+      "name": "Creative brand campaigns",
       "price": "The Brand Edit",
       "description": "Bringing your brand's vision to life through creative concepts, personal style and thoughtfully curated visuals.",
       "features": [
@@ -28,6 +30,7 @@
       "featured": false
     },
     {
+      "name": "Events & experiences",
       "price": "The Lifestyle Edit",
       "description": "Capturing memorable experiences through my creative lens, inspiring my audience to discover something new.",
       "features": [
