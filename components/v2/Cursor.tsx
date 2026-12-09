@@ -9,7 +9,11 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
  */
 type Mode = "default" | "link" | "play" | "text";
 
-export default function Cursor() {
+export default function Cursor({
+  trail = ["✦", "·"],
+  burst = ["✦", "♡"],
+  colors,
+}: { trail?: string[]; burst?: string[]; colors?: string[] } = {}) {
   const [enabled, setEnabled] = useState(false);
   const [mode, setMode] = useState<Mode>("default");
   const [label, setLabel] = useState("");
@@ -51,6 +55,7 @@ export default function Cursor() {
       el.style.top = `${cy}px`;
       el.style.setProperty("--dx", `${dx}px`);
       el.style.setProperty("--dy", `${dy}px`);
+      if (colors?.length) el.style.color = colors[Math.floor(Math.random() * colors.length)];
       layer.current?.appendChild(el);
       el.addEventListener("animationend", () => el.remove());
     };
@@ -64,7 +69,7 @@ export default function Cursor() {
       const dist = Math.hypot(e.clientX - last.current.x, e.clientY - last.current.y);
       if (t - last.current.t > 70 && dist > 40) {
         last.current = { t, x: e.clientX, y: e.clientY };
-        spawn(e.clientX, e.clientY, Math.random() > 0.5 ? "✦" : "·", "cursor-sparkle", (Math.random() - 0.5) * 24, 18 + Math.random() * 14);
+        spawn(e.clientX, e.clientY, trail[Math.floor(Math.random() * trail.length)], "cursor-sparkle", (Math.random() - 0.5) * 24, 18 + Math.random() * 14);
       }
       const target = e.target as Element | null;
       const play = target?.closest("[data-cursor]") as HTMLElement | null;
@@ -85,7 +90,7 @@ export default function Cursor() {
       for (let i = 0; i < 7; i++) {
         const a = (Math.PI * 2 * i) / 7 + Math.random() * 0.4;
         const r = 34 + Math.random() * 18;
-        spawn(e.clientX, e.clientY, i % 2 ? "♡" : "✦", "cursor-burst", Math.cos(a) * r, Math.sin(a) * r);
+        spawn(e.clientX, e.clientY, burst[i % burst.length], "cursor-burst", Math.cos(a) * r, Math.sin(a) * r);
       }
     };
     const onUp = () => setDown(false);
@@ -102,7 +107,7 @@ export default function Cursor() {
       window.removeEventListener("pointerup", onUp);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, [enabled, x, y]);
+  }, [enabled, x, y]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!enabled) return null;
 

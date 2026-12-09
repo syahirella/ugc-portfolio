@@ -5,7 +5,7 @@ import type { SiteContent, StatItem } from "@/lib/types";
 import Reveal from "../ui/Reveal";
 
 /** Counts up to numbers like "2.4M", "4.8%", "120+" when they scroll into view. */
-function CountUp({ value }: { value: string }) {
+export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();

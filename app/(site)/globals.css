@@ -107,3 +107,49 @@ section[id] { scroll-margin-top: 4.5rem; }
   .spin-slow { animation: none; }
   .hero-letter:hover { transform: none; }
 }
+
+/* ───── Third design (/v3): petals, blobs, gradient name ───── */
+.petal {
+  position: absolute;
+  top: -5%;
+  border-radius: 150% 0 150% 0;
+  opacity: 0.85;
+  animation-name: petal-fall, petal-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+@keyframes petal-fall {
+  from { transform: translateY(-5vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(540deg); }
+}
+@keyframes petal-sway {
+  from { margin-left: calc(var(--sway) * -1); }
+  to { margin-left: var(--sway); }
+}
+.blob { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: blob 14s ease-in-out infinite alternate; }
+.blob-2 { animation-duration: 18s; animation-direction: alternate-reverse; }
+@keyframes blob {
+  0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) scale(1); }
+  50% { border-radius: 63% 37% 39% 61% / 55% 61% 39% 45%; transform: translate(20px, -16px) scale(1.08); }
+  100% { border-radius: 37% 63% 51% 49% / 37% 35% 65% 63%; transform: translate(-14px, 12px) scale(0.96); }
+}
+.name-gradient {
+  background: linear-gradient(100deg, rgb(var(--accent)), rgb(var(--berry)), rgb(var(--matcha)), rgb(var(--deep)), rgb(var(--accent)));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: name-shimmer 10s ease-in-out infinite alternate;
+  padding-right: 0.08em;
+}
+@keyframes name-shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.menu-card {
+  background-image: radial-gradient(rgb(var(--soft)) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .petal, .blob, .name-gradient, .floaty { animation: none; }
+}
