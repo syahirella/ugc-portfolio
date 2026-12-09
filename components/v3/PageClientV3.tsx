@@ -18,6 +18,7 @@ import Bubbles from "./Bubbles";
 import Polaroid from "./Polaroid";
 import Menu from "./Menu";
 import Wave from "./Wave";
+import Chime from "./Chime";
 
 /** A tiny five-petal sakura blossom used as the cursor dot. */
 function Sakura() {
@@ -53,6 +54,7 @@ export default function PageClientV3({ site }: { site: SiteContent }) {
         <ScrollProgress />
         <Cursor trail={["✿", "❀", "·"]} burst={["✿", "♡", "❀"]} colors={PETAL_COLOURS} dot={<Sakura />} />
         <Petals />
+        <Chime />
         <Header site={site} />
         <main id="main">
           <HeroV3 hero={site.hero} stat={stats[0]} />

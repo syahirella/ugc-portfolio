@@ -155,3 +155,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 .sakura-spin { animation: spin 6s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .sakura-spin { animation: none; } }
+.sound-bar { height: 4px; animation: sound-bar 1s ease-in-out infinite alternate; }
+@keyframes sound-bar { from { height: 3px; } to { height: 12px; } }
+@media (prefers-reduced-motion: reduce) { .sound-bar { animation: none; height: 8px; } }
