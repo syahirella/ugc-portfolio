@@ -17,6 +17,8 @@ const nextConfig = {
       { source: "/admin/:path*", destination: "/keystatic", permanent: false },
       // The pastel design is now the main page, so old /v3 links land there.
       { source: "/v3", destination: "/", permanent: false },
+      // The petal opening preview now lives on the homepage.
+      { source: "/opening", destination: "/", permanent: false },
     ];
   },
   async headers() {

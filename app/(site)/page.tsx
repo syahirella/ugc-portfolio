@@ -1,7 +1,8 @@
 import { getSite } from "@/lib/content";
 import PageClientV3 from "@/components/v3/PageClientV3";
+import BigPetalOpening from "@/components/v4/BigPetalOpening";
 
-// Main page: the pastel sakura design. (The first design is kept at /classic.)
+// Main page: the pastel sakura design, opening with a big sakura petal falling to reveal it. (The first design is kept at /classic.)
 // The page is pre-built for speed. Every time you hit Save in the editor,
 // Keystatic commits to GitHub and Vercel rebuilds the site automatically (~1 min).
 export const dynamic = "force-static";
@@ -23,7 +24,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageClientV3 site={site} />
+      <PageClientV3 site={site} opening={<BigPetalOpening />} />
     </>
   );
 }
