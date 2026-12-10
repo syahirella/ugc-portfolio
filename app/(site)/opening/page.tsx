@@ -9,5 +9,5 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function WithOpening() {
   const site = await getSite();
-  return <PageClientV3 site={site} opening={<BigPetalOpening name={site.hero?.name || "Welcome"} line="content & UGC creator ✿" />} />;
+  return <PageClientV3 site={site} opening={<BigPetalOpening />} />;
 }

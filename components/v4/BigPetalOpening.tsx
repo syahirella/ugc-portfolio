@@ -3,16 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 /**
- * Opening: sakura petals drift down at different depths while the name
- * appears. Then one large petal tumbles down towards the viewer in 3D; as it
+ * Opening (about 3 seconds): sakura petals drift down at different depths. Then one large petal tumbles down towards the viewer in 3D; as it
  * passes in front of the screen it covers everything for a moment, and when
  * it falls away the main page is there behind it.
  */
 
-const SCENE_S = 3.4; // seconds before the big petal falls
-const FALL_S = 2.2; // how long the big petal takes to pass
+const SCENE_S = 1.4; // seconds of falling petals before the big petal
+const FALL_S = 1.6; // how long the big petal takes to pass (whole opening ≈ 3s)
 const COVER_AT = 0.5; // fraction of the fall when the petal fills the screen
-const soft = [0.22, 1, 0.36, 1] as const;
 const COLOURS = ["#F7BFCD", "#F2A0B4", "#FBD5DE", "#EF8AA3", "#FFE4EA", "#F9C9D5"];
 
 // ───────── the small petals, drawn on a canvas so there can be many ─────────
@@ -30,12 +28,13 @@ function Drift({ fading }: { fading: boolean }) {
     };
     size();
     window.addEventListener("resize", size);
-    const n = w < 640 ? 70 : 130;
+    const n = w < 640 ? 95 : 170;
     const make = (fresh: boolean) => {
       const z = 0.3 + Math.random() * 1.1; // depth: small & slow far away, big & quick up close
       return {
         x: Math.random() * (w + 160) - 80,
-        y: fresh ? -30 - Math.random() * 80 : -30 - Math.random() * h * 0.9,
+        // the opening is short, so the shower is already under way at the top of the page
+        y: fresh ? -30 - Math.random() * 80 : -h * 0.35 + Math.random() * h * 0.75,
         z, s: 4 + z * 9,
         vy: (0.8 + Math.random() * 0.8) * (0.5 + z * 0.7),
         vx: -0.1 + Math.random() * 0.3,
@@ -86,7 +85,7 @@ function Drift({ fading }: { fading: boolean }) {
       className="pointer-events-none fixed inset-0 z-[201] h-full w-full"
       aria-hidden
       animate={{ opacity: fading ? 0 : 1 }}
-      transition={{ duration: 1.8, ease: "easeOut" }}
+      transition={{ duration: 0.9, ease: "easeOut" }}
     />
   );
 }
@@ -126,13 +125,8 @@ function BigPetal() {
   );
 }
 
-const mix = (t: number) => {
-  const a = [95, 128, 68];
-  const b = [196, 70, 104];
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
-};
 
-export default function BigPetalOpening({ name, line }: { name: string; line?: string }) {
+export default function BigPetalOpening() {
   const [phase, setPhase] = useState<"scene" | "fall" | "after" | "done">("scene");
   const [reduce, setReduce] = useState<boolean | null>(null);
   const covered = phase === "after" || phase === "done";
@@ -164,13 +158,11 @@ export default function BigPetalOpening({ name, line }: { name: string; line?: s
 
   useEffect(() => {
     if (phase !== "after") return;
-    const t = setTimeout(() => setPhase("done"), (reduce ? 0.6 : FALL_S * (1 - COVER_AT) + 1.8) * 1000);
+    const t = setTimeout(() => setPhase("done"), (reduce ? 0.6 : FALL_S * (1 - COVER_AT) + 0.4) * 1000);
     return () => clearTimeout(t);
   }, [phase, reduce]);
 
   if (phase === "done") return null;
-  const letters = Array.from(name || "Welcome");
-  const base = 0.7;
 
   return (
     <>
@@ -179,6 +171,8 @@ export default function BigPetalOpening({ name, line }: { name: string; line?: s
         <motion.div
           className="fixed inset-0 z-[200] overflow-hidden"
           role="presentation"
+          data-no-chime
+          onClick={() => setPhase((p) => (p === "scene" ? "fall" : p))}
           animate={reduce && phase === "fall" ? { opacity: 0 } : { opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
@@ -189,61 +183,6 @@ export default function BigPetalOpening({ name, line }: { name: string; line?: s
                 "radial-gradient(45% 32% at 50% 46%, rgba(255,248,242,1) 0%, rgba(255,248,242,0) 100%), radial-gradient(70% 55% at 88% 0%, #F7C6D3 0%, rgba(247,198,211,0) 70%), radial-gradient(60% 50% at 6% 100%, #E3EDD3 0%, rgba(227,237,211,0) 70%), linear-gradient(180deg, #FDEFF2 0%, #FFF8F5 55%, #FBEAEE 100%)",
             }}
           />
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
-            animate={phase === "fall" ? { scale: 0.94, opacity: 0.75, filter: "blur(3px)" } : {}}
-            transition={{ duration: FALL_S * COVER_AT, ease: "easeIn" }}
-          >
-            <motion.p
-              className="mb-3 text-[0.68rem] font-medium uppercase text-[#8a6470] sm:text-xs"
-              initial={{ opacity: 0, letterSpacing: "0.7em" }}
-              animate={{ opacity: 1, letterSpacing: "0.34em" }}
-              transition={{ delay: base - 0.3, duration: 1.8, ease: soft }}
-            >
-              welcome to the world of
-            </motion.p>
-            <h2
-              aria-label={name}
-              className="px-[0.12em] pb-[0.18em] text-[clamp(3.4rem,14vw,8.6rem)] leading-none [font-family:var(--font-name),Georgia,serif] [font-style:var(--name-style,italic)] [font-weight:500] [letter-spacing:var(--name-tracking,-0.02em)]"
-            >
-              {letters.map((ch, i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden
-                  className="inline-block"
-                  style={{ color: mix(letters.length > 1 ? i / (letters.length - 1) : 0) }}
-                  initial={{ opacity: 0, y: -22, filter: "blur(12px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ delay: base + i * 0.1, duration: 1.3, ease: soft }}
-                >
-                  {ch === " " ? " " : ch}
-                </motion.span>
-              ))}
-            </h2>
-            {line && (
-              <motion.p
-                className="mt-3 font-display text-lg italic text-[#6b4a52] sm:text-2xl"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: base + 0.5 + letters.length * 0.1, duration: 1.1, ease: soft }}
-              >
-                {line}
-              </motion.p>
-            )}
-          </motion.div>
-          {phase === "scene" && (
-            <motion.button
-              type="button"
-              data-no-chime
-              onClick={() => setPhase("fall")}
-              className="absolute bottom-[calc(1.75rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 rounded-full border border-[rgb(201_74_107/0.2)] bg-white/60 px-5 py-2.5 text-sm font-medium text-[#6b4a52] shadow-[0_10px_30px_-14px_rgba(107,74,82,0.5)] backdrop-blur transition hover:bg-white"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1, duration: 0.8 }}
-            >
-              Enter ✿
-            </motion.button>
-          )}
         </motion.div>
       )}
 
