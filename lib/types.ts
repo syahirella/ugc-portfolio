@@ -45,6 +45,7 @@ export type SiteContent = {
     photo?: Maybe<string>;
     photoAlt?: Maybe<string>;
     photoCaption?: Maybe<string>;
+    photoNote?: Maybe<string>;
     facts?: Maybe<Maybe<{ label?: Maybe<string>; value?: Maybe<string> }>[]>;
   }>;
   services?: Maybe<{

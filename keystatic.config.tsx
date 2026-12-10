@@ -287,6 +287,11 @@ export default config({
           label: "Photo caption",
           description: "The handwritten words under your polaroid photo, e.g. “the girl behind it all ✿”.",
         }),
+        photoNote: fields.text({
+          label: "Note on the back of the polaroid",
+          description: "Visitors can tap your polaroid to flip it over and read this little handwritten note. Leave empty to turn flipping off.",
+          multiline: true,
+        }),
         facts: fields.array(
           fields.object({
             label: fields.text({ label: "Label", description: "e.g. “Niches”" }),

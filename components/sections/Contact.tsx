@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/lib/types";
 import Reveal from "../ui/Reveal";
 import { ArrowUpRightIcon, InstagramIcon, LinkIcon, MailIcon, TikTokIcon } from "../ui/Icons";
@@ -12,6 +12,26 @@ const field =
 export default function Contact({ contact }: { contact: SiteContent["contact"] }) {
   const c = contact || {};
   const [status, setStatus] = useState<Status>("idle");
+  // When a visitor taps "Book …" on a package, start their message for them.
+  const message = useRef<HTMLTextAreaElement>(null);
+  const autoText = useRef("");
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const { name, price } = (e as CustomEvent<{ name?: string; price?: string }>).detail || {};
+      const box = message.current;
+      if (!box || !name) return;
+      if (box.value.trim() && box.value !== autoText.current) return; // never overwrite their own words
+      const text = `Hi! I'd love to book ${name}${price ? ` (${price})` : ""}.\n\nA little about my brand and the project:\n`;
+      box.value = text;
+      autoText.current = text;
+      setTimeout(() => {
+        box.focus({ preventScroll: true });
+        box.setSelectionRange(text.length, text.length);
+      }, 900);
+    };
+    window.addEventListener("ugc:package", onPick);
+    return () => window.removeEventListener("ugc:package", onPick);
+  }, []);
 
   const socials = [
     c.instagram && { href: c.instagram, label: "Instagram", Icon: InstagramIcon, field: "instagram" },
@@ -134,7 +154,7 @@ export default function Contact({ contact }: { contact: SiteContent["contact"] }
                 </label>
                 <label className="grid gap-2 text-sm sm:col-span-2">
                   Tell me about the project
-                  <textarea name="message" required rows={5} className={`${field} resize-y`} />
+                  <textarea ref={message} name="message" required rows={5} className={`${field} resize-y`} />
                 </label>
                 {/* Hidden spam trap */}
                 <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
