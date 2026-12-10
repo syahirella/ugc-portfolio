@@ -4,14 +4,26 @@ import { animate, motion, useMotionTemplate, useMotionValue, useTransform } from
 
 /**
  * Opening (about 3 seconds): sakura petals drift down at different depths
- * while one big petal falls from the top, swinging swiftly left and right like
+ * while one big petal floats down from the top, drifting softly left and right like
  * a real falling petal. Everything above it softly turns into the main page,
  * like a gradient following it down the screen.
  */
 
-const START_S = 0.35; // a moment of falling petals before the big one appears
-const FALL_S = 2.6; // how long the big petal takes to fall the whole screen
-const SWINGS = 3.5; // left–right swings on the way down
+const START_S = 0.3; // a moment of falling petals before the big one appears
+
+// Every visit the big petal takes a different, gentle path down.
+type Path = { swings: number; amp: number; dir: number; offset: number; phase: number; tilt: number; spin: number; dur: number };
+const randomPath = (): Path => ({
+  swings: 2.2 + Math.random() * 1.6, // how many times it drifts side to side
+  amp: 12 + Math.random() * 12, // how far it drifts (vw)
+  dir: Math.random() < 0.5 ? -1 : 1, // drifts left or right first
+  offset: (Math.random() - 0.5) * 24, // where across the screen it falls (vw)
+  phase: Math.random() * 0.6,
+  tilt: (Math.random() - 0.5) * 24, // its resting angle
+  spin: 0.8 + Math.random() * 0.8, // how much it turns over as it flutters
+  dur: 3.0 + Math.random() * 0.5, // seconds to fall the whole screen
+});
+const still: Path = { swings: 3, amp: 18, dir: 1, offset: 0, phase: 0, tilt: 0, spin: 1, dur: 3.2 };
 const COLOURS = ["#F7BFCD", "#F2A0B4", "#FBD5DE", "#EF8AA3", "#FFE4EA", "#F9C9D5"];
 
 // ───────── the small petals, drawn on a canvas so there can be many ─────────
@@ -132,14 +144,20 @@ export default function BigPetalOpening() {
   const [fading, setFading] = useState(false);
   const [done, setDone] = useState(false);
   const fall = useMotionValue(0); // 0 → 1 from top to bottom of the screen
+  const path = useRef<Path>(still);
 
-  // The big petal's path: down the screen, swinging left and right, tilting into each swing.
-  const y = useTransform(fall, (t) => `${-22 + t * 140}vh`);
-  const x = useTransform(fall, (t) => `${Math.sin(t * Math.PI * SWINGS) * 24 * (1 - t * 0.35)}vw`);
-  const rotateZ = useTransform(fall, (t) => Math.cos(t * Math.PI * SWINGS) * -38 + 10);
-  const rotateY = useTransform(fall, (t) => Math.sin(t * Math.PI * SWINGS * 2) * 28);
-  const rotateX = useTransform(fall, (t) => 35 + Math.cos(t * Math.PI * SWINGS) * 20);
-  const scale = useTransform(fall, [0, 0.5, 1], [0.85, 1.05, 1.2]);
+  // The big petal's path: it floats down, drifting softly from side to side like a real petal.
+  // At the end of each drift it slows and lifts a touch, then glides back the other way.
+  const a = (t: number) => (t * path.current.swings + path.current.phase) * Math.PI;
+  const y = useTransform(fall, (t) => `${-22 + t * 140 - Math.abs(Math.sin(a(t))) * 3}vh`);
+  const x = useTransform(fall, (t) => {
+    const p = path.current;
+    return `${p.offset * (1 - t * 0.5) + p.dir * Math.sin(a(t)) * p.amp * (1 - t * 0.3)}vw`;
+  });
+  const rotateZ = useTransform(fall, (t) => path.current.tilt - path.current.dir * Math.cos(a(t)) * 24);
+  const rotateY = useTransform(fall, (t) => Math.sin(a(t) * 1.5) * 18 * path.current.spin);
+  const rotateX = useTransform(fall, (t) => 30 + Math.cos(a(t)) * 14 * path.current.spin);
+  const scale = useTransform(fall, [0, 0.5, 1], [0.9, 1.05, 1.15]);
 
   // The page appears above the petal, blending through a soft gradient just behind it.
   const edge = useTransform(fall, (t) => -30 + t * 150);
@@ -147,13 +165,14 @@ export default function BigPetalOpening() {
 
   useEffect(() => {
     const r = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    path.current = randomPath();
     setReduce(r);
     const html = document.documentElement;
     html.style.overflow = "hidden";
     const run = animate(fall, 1, {
       delay: r ? 0.2 : START_S,
-      duration: r ? 0.9 : FALL_S,
-      ease: [0.35, 0, 0.55, 1],
+      duration: r ? 0.9 : path.current.dur,
+      ease: [0.37, 0, 0.63, 1], // soft start and soft finish
       onUpdate: (v) => {
         if (v > 0.55) html.style.overflow = "";
         if (v > 0.8) setFading(true);
