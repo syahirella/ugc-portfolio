@@ -36,7 +36,7 @@ function Sakura() {
 }
 
 /** Third design: pastel sakura, strawberry matcha and pistachio. Same content as the other pages. */
-export default function PageClientV3({ site }: { site: SiteContent }) {
+export default function PageClientV3({ site, opening }: { site: SiteContent; opening?: React.ReactNode }) {
   // Fonts picked in the editor (Look & feel → ✿ fonts).
   const nameF = pick(NAME_FONTS, site.theme?.nameFont, DEFAULT_FONTS.nameFont);
   const headF = pick(HEADING_FONTS, site.theme?.headingFont, DEFAULT_FONTS.headingFont);
@@ -67,6 +67,7 @@ export default function PageClientV3({ site }: { site: SiteContent }) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-bg">
           Skip to content
         </a>
+        {opening}
         <ScrollProgress />
         <Cursor trail={["✿", "❀", "·"]} burst={["✿", "♡", "❀"]} colors={PETAL_COLOURS} dot={<Sakura />} />
         <Petals />
