@@ -158,3 +158,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 .sound-bar { height: 4px; animation: sound-bar 1s ease-in-out infinite alternate; }
 @keyframes sound-bar { from { height: 3px; } to { height: 12px; } }
 @media (prefers-reduced-motion: reduce) { .sound-bar { animation: none; height: 8px; } }
+
+/* Opening scene: mist drifting slowly across the foot of Mount Fuji */
+@keyframes fj-drift { 0%, 100% { transform: translateX(-40px); } 50% { transform: translateX(40px); } }
+.fj-drift { animation: fj-drift 14s ease-in-out infinite; }
+.fj-drift-2 { animation-duration: 18s; animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .fj-drift { animation: none; } }
