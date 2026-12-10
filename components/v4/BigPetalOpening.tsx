@@ -1,16 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { animate, motion, useMotionTemplate, useMotionValue, useTransform } from "framer-motion";
 
 /**
- * Opening (about 3 seconds): sakura petals drift down at different depths. Then one large petal tumbles down towards the viewer in 3D; as it
- * passes in front of the screen it covers everything for a moment, and when
- * it falls away the main page is there behind it.
+ * Opening (about 3 seconds): sakura petals drift down at different depths
+ * while one big petal falls from the top, swinging swiftly left and right like
+ * a real falling petal. Everything above it softly turns into the main page,
+ * like a gradient following it down the screen.
  */
 
-const SCENE_S = 1.4; // seconds of falling petals before the big petal
-const FALL_S = 1.6; // how long the big petal takes to pass (whole opening ≈ 3s)
-const COVER_AT = 0.5; // fraction of the fall when the petal fills the screen
+const START_S = 0.35; // a moment of falling petals before the big one appears
+const FALL_S = 2.6; // how long the big petal takes to fall the whole screen
+const SWINGS = 3.5; // left–right swings on the way down
 const COLOURS = ["#F7BFCD", "#F2A0B4", "#FBD5DE", "#EF8AA3", "#FFE4EA", "#F9C9D5"];
 
 // ───────── the small petals, drawn on a canvas so there can be many ─────────
@@ -127,83 +128,78 @@ function BigPetal() {
 
 
 export default function BigPetalOpening() {
-  const [phase, setPhase] = useState<"scene" | "fall" | "after" | "done">("scene");
   const [reduce, setReduce] = useState<boolean | null>(null);
-  const covered = phase === "after" || phase === "done";
+  const [fading, setFading] = useState(false);
+  const [done, setDone] = useState(false);
+  const fall = useMotionValue(0); // 0 → 1 from top to bottom of the screen
+
+  // The big petal's path: down the screen, swinging left and right, tilting into each swing.
+  const y = useTransform(fall, (t) => `${-22 + t * 140}vh`);
+  const x = useTransform(fall, (t) => `${Math.sin(t * Math.PI * SWINGS) * 24 * (1 - t * 0.35)}vw`);
+  const rotateZ = useTransform(fall, (t) => Math.cos(t * Math.PI * SWINGS) * -38 + 10);
+  const rotateY = useTransform(fall, (t) => Math.sin(t * Math.PI * SWINGS * 2) * 28);
+  const rotateX = useTransform(fall, (t) => 35 + Math.cos(t * Math.PI * SWINGS) * 20);
+  const scale = useTransform(fall, [0, 0.5, 1], [0.85, 1.05, 1.2]);
+
+  // The page appears above the petal, blending through a soft gradient just behind it.
+  const edge = useTransform(fall, (t) => -30 + t * 150);
+  const mask = useMotionTemplate`linear-gradient(180deg, transparent calc(${edge}% - 22%), #000 calc(${edge}% + 10%))`;
 
   useEffect(() => {
     const r = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReduce(r);
     const html = document.documentElement;
     html.style.overflow = "hidden";
-    const t = setTimeout(() => setPhase((p) => (p === "scene" ? "fall" : p)), (r ? 1.4 : SCENE_S) * 1000);
-    const onKey = (e: KeyboardEvent) => (e.key === "Escape" || e.key === "Enter") && setPhase((p) => (p === "scene" ? "fall" : p));
-    window.addEventListener("keydown", onKey);
+    const run = animate(fall, 1, {
+      delay: r ? 0.2 : START_S,
+      duration: r ? 0.9 : FALL_S,
+      ease: [0.35, 0, 0.55, 1],
+      onUpdate: (v) => {
+        if (v > 0.55) html.style.overflow = "";
+        if (v > 0.8) setFading(true);
+      },
+      onComplete: () => setTimeout(() => setDone(true), 700),
+    });
+    const skip = () => run.complete();
+    window.addEventListener("keydown", skip);
     return () => {
-      clearTimeout(t);
-      window.removeEventListener("keydown", onKey);
+      run.stop();
+      window.removeEventListener("keydown", skip);
       html.style.overflow = "";
     };
-  }, []);
+  }, [fall]);
 
-  useEffect(() => {
-    if (phase !== "fall") return;
-    // The moment the petal fills the screen, the opening scene is swapped for the page.
-    const t1 = setTimeout(() => {
-      setPhase("after");
-      document.documentElement.style.overflow = "";
-    }, (reduce ? 0.6 : FALL_S * COVER_AT) * 1000);
-    return () => clearTimeout(t1);
-  }, [phase, reduce]);
-
-  useEffect(() => {
-    if (phase !== "after") return;
-    const t = setTimeout(() => setPhase("done"), (reduce ? 0.6 : FALL_S * (1 - COVER_AT) + 0.4) * 1000);
-    return () => clearTimeout(t);
-  }, [phase, reduce]);
-
-  if (phase === "done") return null;
+  if (done) return null;
 
   return (
     <>
-      {/* the opening scene; removed while the big petal covers the screen */}
-      {!covered && (
-        <motion.div
-          className="fixed inset-0 z-[200] overflow-hidden"
-          role="presentation"
-          data-no-chime
-          onClick={() => setPhase((p) => (p === "scene" ? "fall" : p))}
-          animate={reduce && phase === "fall" ? { opacity: 0 } : { opacity: 1 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(45% 32% at 50% 46%, rgba(255,248,242,1) 0%, rgba(255,248,242,0) 100%), radial-gradient(70% 55% at 88% 0%, #F7C6D3 0%, rgba(247,198,211,0) 70%), radial-gradient(60% 50% at 6% 100%, #E3EDD3 0%, rgba(227,237,211,0) 70%), linear-gradient(180deg, #FDEFF2 0%, #FFF8F5 55%, #FBEAEE 100%)",
-            }}
-          />
-        </motion.div>
-      )}
+      {/* the blush veil over the page, melting away from the top as the petal falls */}
+      <motion.div
+        className="fixed inset-0 z-[200]"
+        role="presentation"
+        data-no-chime
+        onClick={() => animate(fall, 1, { duration: 0.6, ease: "easeOut" })}
+        style={{
+          WebkitMaskImage: mask,
+          maskImage: mask,
+          background:
+            "radial-gradient(45% 32% at 50% 46%, rgba(255,248,242,1) 0%, rgba(255,248,242,0) 100%), radial-gradient(70% 55% at 88% 0%, #F7C6D3 0%, rgba(247,198,211,0) 70%), radial-gradient(60% 50% at 6% 100%, #E3EDD3 0%, rgba(227,237,211,0) 70%), linear-gradient(180deg, #FDEFF2 0%, #FFF8F5 55%, #FBEAEE 100%)",
+        }}
+      />
 
-      {reduce === false && <Drift fading={covered} />}
+      {reduce === false && <Drift fading={fading} />}
 
-      {/* the big petal, tumbling towards the viewer in 3D */}
-      {reduce === false && phase !== "scene" && (
-        <div className="pointer-events-none fixed inset-0 z-[202] overflow-hidden [perspective:1100px]" aria-hidden>
+      {/* the big petal */}
+      {reduce === false && (
+        <div className="pointer-events-none fixed inset-0 z-[202] overflow-hidden [perspective:900px]" aria-hidden>
           <motion.div
-            className="absolute left-1/2 top-1/2 h-[72vmax] w-[60vmax] [transform-style:preserve-3d]"
-            style={{ marginLeft: "-30vmax", marginTop: "-36vmax", filter: "drop-shadow(0 40px 60px rgba(150,60,90,0.28))" }}
-            initial={{ x: "30vw", y: "-90vh", scale: 0.2, rotateZ: -40, rotateX: 60, rotateY: -45 }}
-            animate={{
-              x: ["30vw", "12vw", "0vw", "-6vw", "-45vw"],
-              y: ["-90vh", "-42vh", "4vh", "22vh", "215vh"],
-              scale: [0.2, 0.9, 2.3, 2.4, 2.7],
-              rotateZ: [-40, -22, -6, 6, 38],
-              rotateX: [60, 36, 8, -4, -58],
-              rotateY: [-45, -22, -3, 8, 34],
+            className="absolute left-1/2 top-0 h-[clamp(190px,34vmin,330px)] w-[clamp(160px,29vmin,280px)] [transform-style:preserve-3d]"
+            style={{
+              x, y, rotateZ, rotateY, rotateX, scale,
+              marginLeft: "calc(clamp(160px, 29vmin, 280px) / -2)",
+              marginTop: "calc(clamp(190px, 34vmin, 330px) / -2)",
+              filter: "drop-shadow(0 26px 28px rgba(150,60,90,0.28))",
             }}
-            transition={{ duration: FALL_S, times: [0, 0.28, COVER_AT, COVER_AT + 0.08, 1], ease: [0.45, 0, 0.35, 1] }}
           >
             <BigPetal />
           </motion.div>
