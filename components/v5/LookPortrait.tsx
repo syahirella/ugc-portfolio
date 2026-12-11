@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 /*
  * Her eyes follow the visitor's cursor (or finger).
- * It scrubs the frames of the uploaded look-around clip (public/uploads/look,
+ * It scrubs the frames of the uploaded look-around clip (public/uploads/look-cutout,
  * cut out of the white background): each direction is a frame in the clip,
  * and moving between nearby directions plays the real frames in between, so
  * the eyes lead and the head follows just like in the video. Long jumps
@@ -11,9 +11,9 @@ import { useEffect, useRef } from "react";
  * `mirror` flips the clip, so she looks to the screen's left instead.
  */
 
-const FRAMES = 97; // public/uploads/look/00.webp … 96.webp
+const FRAMES = 97; // public/uploads/look-cutout/00.webp … 96.webp
 const RING = FRAMES - 1; // frame 96 is the same pose as frame 0
-const src = (i: number) => `/uploads/look/${String(i).padStart(2, "0")}.webp`;
+const src = (i: number) => `/uploads/look-cutout/${String(i).padStart(2, "0")}.webp`;
 
 // Where she is looking in each key frame (x: screen right +, y: down +).
 // The clip only has her looking to her right (screen right), down and at the
