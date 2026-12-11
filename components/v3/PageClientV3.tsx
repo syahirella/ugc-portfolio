@@ -36,7 +36,7 @@ function Sakura() {
 }
 
 /** Third design: pastel sakura, strawberry matcha and pistachio. Same content as the other pages. */
-export default function PageClientV3({ site, opening }: { site: SiteContent; opening?: React.ReactNode }) {
+export default function PageClientV3({ site, opening, afterHero }: { site: SiteContent; opening?: React.ReactNode; afterHero?: React.ReactNode }) {
   // Fonts picked in the editor (Look & feel → ✿ fonts).
   const nameF = pick(NAME_FONTS, site.theme?.nameFont, DEFAULT_FONTS.nameFont);
   const headF = pick(HEADING_FONTS, site.theme?.headingFont, DEFAULT_FONTS.headingFont);
@@ -75,6 +75,7 @@ export default function PageClientV3({ site, opening }: { site: SiteContent; ope
         <Header site={site} />
         <main id="main">
           <HeroV3 hero={site.hero} stat={stats[0]} />
+          {afterHero}
           {site.brands?.enabled !== false && <Brands brands={site.brands} />}
           {site.portfolio?.enabled !== false && <FilmStrip portfolio={site.portfolio} />}
           <Ribbon words={ribbon.length ? ribbon : ["strawberry matcha", ...niches, "made with love"]} />
