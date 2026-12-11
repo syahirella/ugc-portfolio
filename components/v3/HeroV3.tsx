@@ -16,7 +16,7 @@ const tile = (d: number) => ({
   transition: { duration: 0.9, delay: d, ease },
 });
 
-export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat?: StatItem }) {
+export default function HeroV3({ hero, stat, portrait }: { hero: SiteContent["hero"]; stat?: StatItem; portrait?: React.ReactNode }) {
   const h = hero || {};
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -41,10 +41,10 @@ export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat
     <section aria-label="Introduction" className="container-site pb-16 pt-24 sm:pt-28">
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-[auto_auto_auto]">
         {/* Name tile */}
-        <motion.div {...tile(0)} className="relative col-span-2 overflow-hidden rounded-[32px] bg-soft p-7 sm:p-10 lg:col-span-7 lg:row-span-2">
+        <motion.div {...tile(0)} className={`relative col-span-2 overflow-hidden rounded-[32px] bg-soft p-7 sm:p-10 lg:col-span-7 lg:row-span-2 ${portrait ? "pb-0 sm:pb-0 md:min-h-[560px] md:pb-10 lg:min-h-[620px]" : ""}`}>
           <div aria-hidden className="blob absolute -right-16 -top-16 h-64 w-64 bg-[rgb(var(--berry)/0.45)] blur-2xl" />
           <div aria-hidden className="blob blob-2 absolute -bottom-20 left-10 h-56 w-56 bg-[rgb(var(--pista))] blur-2xl" />
-          <div className="relative">
+          <div className="relative z-[2]">
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink/70">{h.eyebrow}</p>
             <h1
               onPointerMove={(e) => {
@@ -62,8 +62,8 @@ export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat
               className={`name-gradient -ml-[0.1em] mt-5 inline-block pb-[0.2em] pl-[0.1em] pr-[0.12em] text-[calc(clamp(3.6rem,14vw,8.8rem)*var(--name-scale,1))] leading-[1] [font-family:var(--font-name),Georgia,serif] [font-style:var(--name-style,italic)] [font-weight:500] [letter-spacing:var(--name-tracking,-0.02em)]`}>
               {h.name || "Your Name"}
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/80 sm:text-xl">{h.headline}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className={`mt-6 max-w-lg text-lg leading-relaxed text-ink/80 sm:text-xl ${portrait ? "md:max-w-[48%]" : ""}`}>{h.headline}</p>
+            <div className={`mt-8 flex flex-wrap gap-3 ${portrait ? "md:max-w-[50%]" : ""}`}>
               <Magnetic>
                 <a href="#contact" className="btn-primary group shadow-[0_12px_30px_-12px_rgb(var(--accent)/0.7)]">
                   {h.ctaLabel || "Work with me"} <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -78,6 +78,7 @@ export default function HeroV3({ hero, stat }: { hero: SiteContent["hero"]; stat
               )}
             </div>
           </div>
+          {portrait}
         </motion.div>
 
         {/* Video tile */}

@@ -1,13 +1,14 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 /*
- * "Made you look" — the character follows the visitor's cursor (or finger).
- * It scrubs the frames of the uploaded look-around clip: each direction is a
- * frame in the clip, and moving between directions plays the real frames in
- * between (forwards or backwards), so the eyes lead and the head follows just
- * like in the video. The first and last frames match, so the clip is a loop.
+ * Her eyes follow the visitor's cursor (or finger).
+ * It scrubs the frames of the uploaded look-around clip (public/uploads/look,
+ * cut out of the white background): each direction is a frame in the clip,
+ * and moving between nearby directions plays the real frames in between, so
+ * the eyes lead and the head follows just like in the video. Long jumps
+ * melt across. The first and last frames match, so the clip loops.
+ * `mirror` flips the clip, so she looks to the screen's left instead.
  */
 
 const FRAMES = 97; // public/uploads/look/00.webp … 96.webp
@@ -42,11 +43,19 @@ const delta = (a: number, b: number) => {
   return d;
 };
 
-export default function LookAtYou() {
+type Props = {
+  className?: string;
+  alt: string;
+  mirror?: boolean;
+  /** how far down the frame her eyes are (0–1) */
+  faceY?: number;
+  onReady?: () => void;
+};
+
+export default function LookPortrait({ className = "", alt, mirror = false, faceY = 0.3, onReady }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [ready, setReady] = useState(false);
-  const [touch, setTouch] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -56,7 +65,6 @@ export default function LookAtYou() {
     if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    setTouch(coarse);
 
     const imgs: HTMLImageElement[] = [];
     let loaded = 0;
@@ -76,13 +84,17 @@ export default function LookAtYou() {
       const w = canvas.width;
       ctx.clearRect(0, 0, w, w);
       ctx.globalAlpha = 1;
+      ctx.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? w : 0, 0);
       if (under >= 0 && ok(under) && a < 1) {
         ctx.drawImage(imgs[under], 0, 0, w, w);
         ctx.globalAlpha = a;
       }
       ctx.drawImage(imgs[i], 0, 0, w, w);
       ctx.globalAlpha = 1;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       shown = i;
+      // the frames are see-through, so the placeholder must go
+      if (imgRef.current) imgRef.current.style.visibility = "hidden";
       return true;
     };
     // long jumps would play unrelated frames (blinks, the other side), so
@@ -113,7 +125,7 @@ export default function LookAtYou() {
         img.onload = () => {
           loaded++;
           if (i === 0) draw(0);
-          if (loaded >= FRAMES) setReady(true);
+          if (loaded >= FRAMES) onReady?.();
         };
         img.src = src(i);
         imgs[i] = img;
@@ -124,9 +136,9 @@ export default function LookAtYou() {
       const r = box.getBoundingClientRect();
       // her face sits a little above the middle of the frame
       const cx = r.left + r.width * 0.5;
-      const cy = r.top + r.height * 0.36;
+      const cy = r.top + r.height * faceY;
       const reach = Math.max(260, Math.min(window.innerWidth, window.innerHeight) * 0.45);
-      const dx = (clientX - cx) / reach;
+      const dx = ((clientX - cx) / reach) * (mirror ? -1 : 1);
       const dy = (clientY - cy) / reach;
       const m = Math.hypot(dx, dy);
       if (m < 0.22) {
@@ -234,49 +246,15 @@ export default function LookAtYou() {
       window.clearInterval(autoTimer);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mirror, faceY]);
 
   return (
-    <section aria-labelledby="look-title" className="container-site py-10 sm:py-16">
-      <div className="relative overflow-hidden rounded-[40px] bg-[#fafafa] shadow-[0_30px_70px_-40px_rgb(var(--ink)/0.45)] lg:grid lg:grid-cols-12 lg:items-center">
-        <div aria-hidden className="blob absolute -right-20 -top-20 h-72 w-72 bg-[rgb(var(--berry)/0.25)] blur-3xl" />
-        <div aria-hidden className="blob blob-2 absolute -bottom-28 -right-10 hidden h-72 w-72 bg-[rgb(var(--pista)/0.6)] blur-3xl lg:block" />
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-[1] px-7 pt-9 text-center sm:px-12 lg:order-2 lg:col-span-5 lg:py-16 lg:pl-4 lg:text-left"
-        >
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink/60">say hi ✿</p>
-          <h2 id="look-title" className="mt-3 font-display text-4xl italic leading-[1.05] sm:text-5xl">
-            made you look <span className="not-italic text-accent">♡</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-sm text-base leading-relaxed text-ink/75 lg:mx-0">
-            {touch ? "Tap anywhere around me — I'll look your way." : "Move your cursor around — I can't take my eyes off you."}
-          </p>
-        </motion.div>
-
-        <div className="relative lg:order-1 lg:col-span-7">
-          <div
-            ref={boxRef}
-            data-cursor="hi ♡"
-            className="relative mx-auto aspect-square w-full max-w-[560px] [mask-image:radial-gradient(closest-side,#000_74%,transparent)] [-webkit-mask-image:radial-gradient(closest-side,#000_74%,transparent)]"
-          >
-            {/* the resting frame shows straight away; the canvas takes over once loaded */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src(0)} alt="Syahirella smiling, her eyes following your cursor" className="absolute inset-0 h-full w-full" />
-            <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
-          </div>
-          <span
-            aria-hidden
-            className={`floaty absolute bottom-6 right-6 rotate-[6deg] lg:right-10 rounded-2xl bg-[rgb(var(--butter))] px-4 py-2 font-display text-base italic shadow-lg transition-opacity duration-700 sm:text-lg ${ready ? "opacity-100" : "opacity-0"}`}
-          >
-            peekaboo ✿
-          </span>
-        </div>
-      </div>
-    </section>
+    <div ref={boxRef} className={className}>
+      {/* the resting frame shows straight away; the canvas takes over once loaded */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={imgRef} src={src(0)} alt={alt} draggable={false} className={`absolute inset-0 h-full w-full select-none ${mirror ? "-scale-x-100" : ""}`} />
+      <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+    </div>
   );
 }
