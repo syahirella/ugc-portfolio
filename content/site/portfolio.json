@@ -18,7 +18,8 @@
       "brand": "SK Jewellery",
       "videoType": "Lifestyle",
       "video": "public/uploads/videos/raya-gifting-sk-jewellery.mp4",
-      "poster": "/uploads/posters/items/0/poster.jpg"
+      "poster": "/uploads/posters/items/0/poster.jpg",
+      "featured": true
     },
     {
       "show": true,
@@ -26,7 +27,9 @@
       "brand": "Songmont",
       "videoType": "Lifestyle",
       "video": "public/uploads/videos/songmont-exclusive-find.mp4",
-      "poster": "/uploads/posters/items/1/poster.jpg"
+      "poster": "/uploads/posters/items/1/poster.jpg",
+      "featured": true,
+      "results": "78.5K views on one brand video (Nov 2026)"
     },
     {
       "show": true,
@@ -58,7 +61,8 @@
       "brand": "Dior",
       "videoType": "Event",
       "video": "public/uploads/videos/dior-pop-up-frosted-mint.mp4",
-      "poster": "/uploads/posters/items/5/poster.jpg"
+      "poster": "/uploads/posters/items/5/poster.jpg",
+      "featured": true
     }
   ]
 }

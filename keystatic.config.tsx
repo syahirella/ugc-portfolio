@@ -66,6 +66,7 @@ export default config({
         "footer",
       ],
       "Site settings": ["theme", "seo"],
+      "The Sakura Edit page (/sakura)": ["sakura"],
     },
   },
 
@@ -232,6 +233,15 @@ export default config({
               "A still from the video shown before it plays. Vertical JPG, 720 × 1280 px, under 200KB.",
               "posters"
             ),
+            featured: fields.checkbox({
+              label: "✿ Feature as a case study (The Sakura Edit page)",
+              description: "Shows this video as a mini case study on /sakura. 2–3 videos look best. Only the details you fill in below are shown.",
+            }),
+            objective: textarea("Case study · Campaign objective", "Optional. What the brand wanted to achieve. Leave empty to hide."),
+            direction: textarea("Case study · Creative direction", "Optional. Your idea / storytelling approach. Leave empty to hide."),
+            role: fields.text({ label: "Case study · My role", description: "Optional, e.g. “Concept, styling, filming & editing”. Leave empty to hide." }),
+            deliverables: fields.text({ label: "Case study · Deliverables", description: "Optional, e.g. “1 TikTok + 1 Instagram Reel”. Leave empty to hide." }),
+            results: textarea("Case study · Results", "Optional. Real numbers only, e.g. “78.5K views”. Leave empty to hide."),
           }),
           {
             label: "Videos",
@@ -332,6 +342,15 @@ export default config({
               description: "One item each. Drag to reorder.",
               itemLabel: (p) => p.value || "New item",
             }),
+            category: fields.select({
+              label: "Type of package (The Sakura Edit page)",
+              description: "Influencer = posted on your own Instagram/TikTok. UGC = content the brand posts on its own channels or ads.",
+              options: [
+                { label: "Influencer & social media collaboration", value: "influencer" },
+                { label: "UGC content creation", value: "ugc" },
+              ],
+              defaultValue: "influencer",
+            }),
             featured: fields.checkbox({
               label: "Highlight this package",
               description: "Gives it a “Most popular” badge. Use on one package only.",
@@ -419,6 +438,38 @@ export default config({
           label: "Message after the form is sent",
           description: "e.g. “Thank you! I'll reply within 48 hours.”",
         }),
+      },
+    }),
+
+    // ─────────── THE SAKURA EDIT (/sakura) ───────────
+    sakura: singleton({
+      label: "✿ The Sakura Edit page extras",
+      path: at("sakura"),
+      format: json,
+      schema: {
+        tagline: fields.text({ label: "Big tagline at the top", description: "e.g. “Your brand, through my creative lens.”" }),
+        differenceHeading: fields.text({ label: "“The Syahirella Difference” headline", description: "e.g. “More than just pretty content.”" }),
+        pillars: fields.array(
+          fields.object({ title: fields.text({ label: "Title" }), text: textarea("One or two sentences") }),
+          { label: "Why work with me (4 look best)", itemLabel: (p) => p.fields.title.value || "New pillar" }
+        ),
+        process: fields.array(
+          fields.object({ title: fields.text({ label: "Step title" }), text: textarea("What happens") }),
+          { label: "Collaboration process steps", itemLabel: (p) => p.fields.title.value || "New step" }
+        ),
+        ugcIntro: textarea("UGC content creation — explanation"),
+        influencerIntro: textarea("Influencer collaborations — explanation"),
+        ugcTopics: fields.array(fields.text({ label: "Item" }), {
+          label: "UGC — things brands can enquire about",
+          itemLabel: (p) => p.value || "New item",
+        }),
+        musicTrack: fields.file({
+          label: "Background music (optional MP3)",
+          description: "Upload a track you have the rights to use. Leave empty to use the built-in gentle sakura melody. Music is always off until a visitor presses play.",
+          directory: "public/uploads/music",
+          publicPath: "/uploads/music/",
+        }),
+        musicTitle: fields.text({ label: "Music title shown in the player", description: "e.g. “Sakura Breeze”" }),
       },
     }),
 

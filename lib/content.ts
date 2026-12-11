@@ -15,7 +15,7 @@ import type { SiteContent } from "./types";
 export const getSite = cache(async (): Promise<SiteContent> => {
   const reader = createReader(process.cwd(), keystaticConfig);
   const s = reader.singletons;
-  const [theme, seo, hero, brands, portfolio, stats, about, services, testimonials, contact, footer] = await Promise.all([
+  const [theme, seo, hero, brands, portfolio, stats, about, services, testimonials, contact, footer, sakura] = await Promise.all([
     s.theme.read(),
     s.seo.read(),
     s.hero.read(),
@@ -27,8 +27,9 @@ export const getSite = cache(async (): Promise<SiteContent> => {
     s.testimonials.read(),
     s.contact.read(),
     s.footer.read(),
+    s.sakura.read(),
   ]);
-  const site = { theme, seo, hero, brands, portfolio, stats, about, services, testimonials, contact, footer };
+  const site = { theme, seo, hero, brands, portfolio, stats, about, services, testimonials, contact, footer, sakura };
   return withFingerprints(site) as SiteContent;
 });
 

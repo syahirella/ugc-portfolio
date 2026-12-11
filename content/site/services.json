@@ -14,7 +14,8 @@
         "1 Instagram Story frames",
         "Creative concept"
       ],
-      "featured": true
+      "featured": true,
+      "category": "influencer"
     },
     {
       "name": "The Signature Edit",
@@ -25,7 +26,8 @@
         "3-4 Instagram Story frames",
         "Creative concept & styling"
       ],
-      "featured": false
+      "featured": false,
+      "category": "influencer"
     },
     {
       "name": "The Luxe Edit",
@@ -38,7 +40,8 @@
         "1 feed post",
         "Creative concepts, styling & storytelling"
       ],
-      "featured": false
+      "featured": false,
+      "category": "influencer"
     }
   ],
   "addOns": "Individual deliverables and custom packages are available upon request. Paid advertising rights, extended usage, exclusivity and rush delivery are quoted separately. Gifted collaborations are considered selectively based on brand alignment."

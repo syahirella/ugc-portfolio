@@ -185,3 +185,57 @@ section[id] { scroll-margin-top: 4.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .lx-float, .lx-float-2, .lx-twinkle, .lx-twinkle-2, .lx-bob, .lx-scrollline, .lx-marquee { animation: none; }
 }
+
+/* ---------- The Sakura Edit (/sakura) ---------- */
+.sk { --sk-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.sk ::selection { background: #F5D5DF; color: #50382D; }
+html.sk-cursor .sk, html.sk-cursor .sk * { cursor: none; }
+html.sk-cursor .sk input, html.sk-cursor .sk textarea, html.sk-cursor .sk select { cursor: text; }
+@keyframes sk-wave { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+@keyframes sk-trail { 0% { opacity: 0.9; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } 100% { opacity: 0; transform: translate(-50%, 40px) rotate(calc(var(--r) + 140deg)) scale(0.4); } }
+@keyframes sk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes sk-floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes sk-develop { 0% { filter: brightness(2.4) sepia(0.7) blur(4px); opacity: 0.35; } 100% { filter: none; opacity: 1; } }
+@keyframes sk-scrollline { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+@keyframes sk-marquee { to { transform: translateX(-50%); } }
+.sk-wave { animation: sk-wave 0.9s ease-in-out infinite; }
+.sk-trail { animation: sk-trail 0.9s ease-out forwards; }
+.sk-bob { animation: sk-bob 6s ease-in-out infinite; }
+.sk-floaty { animation: sk-floaty 7s ease-in-out infinite; }
+.sk-develop { animation: sk-develop 2.8s ease-out both; }
+.sk-scrollline { animation: sk-scrollline 2s var(--sk-ease) infinite; }
+.sk-marquee { animation: sk-marquee 60s linear infinite; }
+.sk-noscroll { scrollbar-width: none; }
+.sk-noscroll::-webkit-scrollbar { display: none; }
+.sk-glass {
+  background: radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,0.85), rgba(255,255,255,0.28) 45%, rgba(245,213,223,0.35) 70%, rgba(217,154,174,0.25));
+  border: 1px solid rgba(255,255,255,0.75);
+  box-shadow: inset 0 -18px 40px rgba(166,93,114,0.18), inset 0 10px 24px rgba(255,255,255,0.9), 0 40px 70px -40px rgba(114,47,55,0.55);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.sk-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.25 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.sk-lined { background-image: repeating-linear-gradient(to bottom, transparent 0 2.05rem, rgba(217,154,174,0.35) 2.05rem calc(2.05rem + 1px)); background-position: 0 1.9rem; }
+.sk-link { background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat; padding-bottom: 2px; transition: background-size 0.5s var(--sk-ease); }
+.sk-link:hover, a:hover > .sk-link, .group:hover .sk-link { background-size: 100% 1px; }
+.sk-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate;
+  border-radius: 9999px; border: 1px solid #A65D72; padding: 1rem 2.2rem;
+  font-family: var(--sk-sans), sans-serif; font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: #722F37;
+  transition: color 0.5s var(--sk-ease), border-color 0.5s var(--sk-ease);
+}
+.sk-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #722F37; transform: translateY(101%); border-radius: inherit; transition: transform 0.6s var(--sk-ease); }
+.sk-btn:hover { color: #FFF8F3; border-color: #722F37; }
+.sk-btn:hover::before { transform: translateY(0); }
+.sk-btn:focus-visible { outline: 2px solid #A65D72; outline-offset: 3px; }
+.sk-btn-dark { background: #722F37; color: #FFF8F3; border-color: #722F37; }
+.sk-btn-dark::before { background: #A65D72; }
+.sk-btn-dark:hover { border-color: #A65D72; }
+.sk-btn-light { color: #FFF8F3; border-color: rgba(245,213,223,0.6); }
+.sk-btn-light::before { background: #FFF8F3; }
+.sk-btn-light:hover { color: #722F37; border-color: #FFF8F3; }
+@media (prefers-reduced-motion: reduce) {
+  .sk-wave, .sk-trail, .sk-bob, .sk-floaty, .sk-develop, .sk-scrollline, .sk-marquee { animation: none; }
+}

@@ -71,6 +71,17 @@ export type SiteContent = {
     formSuccessMessage?: Maybe<string>;
   }>;
   footer?: Maybe<{ tagline?: Maybe<string> }>;
+  sakura?: Maybe<{
+    tagline?: Maybe<string>;
+    differenceHeading?: Maybe<string>;
+    pillars?: Maybe<Maybe<{ title?: Maybe<string>; text?: Maybe<string> }>[]>;
+    process?: Maybe<Maybe<{ title?: Maybe<string>; text?: Maybe<string> }>[]>;
+    ugcIntro?: Maybe<string>;
+    influencerIntro?: Maybe<string>;
+    ugcTopics?: Maybe<Maybe<string>[]>;
+    musicTrack?: Maybe<string>;
+    musicTitle?: Maybe<string>;
+  }>;
 };
 
 export type BrandItem = { name?: Maybe<string>; logo?: Maybe<string> };
@@ -81,6 +92,12 @@ export type PortfolioItem = {
   videoType?: Maybe<string>;
   video?: Maybe<string>;
   poster?: Maybe<string>;
+  featured?: Maybe<boolean>;
+  objective?: Maybe<string>;
+  direction?: Maybe<string>;
+  role?: Maybe<string>;
+  deliverables?: Maybe<string>;
+  results?: Maybe<string>;
 };
 export type StatItem = { value?: Maybe<string>; label?: Maybe<string>; note?: Maybe<string> };
 export type PackageItem = {
@@ -90,5 +107,6 @@ export type PackageItem = {
   description?: Maybe<string>;
   features?: Maybe<Maybe<string>[]>;
   featured?: Maybe<boolean>;
+  category?: Maybe<string>;
 };
 export type TestimonialItem = { quote?: Maybe<string>; name?: Maybe<string>; role?: Maybe<string>; company?: Maybe<string> };
