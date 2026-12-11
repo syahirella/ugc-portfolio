@@ -158,3 +158,30 @@ section[id] { scroll-margin-top: 4.5rem; }
 .sound-bar { height: 4px; animation: sound-bar 1s ease-in-out infinite alternate; }
 @keyframes sound-bar { from { height: 3px; } to { height: 12px; } }
 @media (prefers-reduced-motion: reduce) { .sound-bar { animation: none; height: 8px; } }
+
+/* ───────── /luxe page ───────── */
+.lx { --lx-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes lx-float { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+@keyframes lx-float-2 { 0%, 100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(10px) rotate(-6deg); } }
+@keyframes lx-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes lx-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes lx-develop { 0% { filter: brightness(2.2) sepia(0.6) blur(3px); opacity: 0.4; } 100% { filter: none; opacity: 1; } }
+@keyframes lx-scrollline { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+@keyframes lx-marquee { to { transform: translateX(-50%); } }
+.lx-float { animation: lx-float 6s ease-in-out infinite; }
+.lx-float-2 { animation: lx-float-2 7s ease-in-out infinite; }
+.lx-twinkle { animation: lx-twinkle 3.2s ease-in-out infinite; }
+.lx-twinkle-2 { animation: lx-twinkle 4.1s ease-in-out 1s infinite; }
+.lx-bob { animation: lx-bob 6s ease-in-out infinite; }
+.lx-develop { animation: lx-develop 2.6s ease-out both; }
+.lx-scrollline { animation: lx-scrollline 2s var(--lx-ease) infinite; }
+.lx-marquee { animation: lx-marquee 48s linear infinite; }
+.lx-noscroll { scrollbar-width: none; }
+.lx-noscroll::-webkit-scrollbar { display: none; }
+.lx-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.lx ::selection { color: #2d2320; }
+@media (prefers-reduced-motion: reduce) {
+  .lx-float, .lx-float-2, .lx-twinkle, .lx-twinkle-2, .lx-bob, .lx-scrollline, .lx-marquee { animation: none; }
+}
